@@ -1,7 +1,7 @@
-/* แฟ้มผลงานและการประเมินครู — app2-pages.js (ส่วนที่ 2/7) · build 21fc8cb9 · ES5
+/* แฟ้มผลงานและการประเมินครู — app2-pages.js (ส่วนที่ 2/7) · build a59c723d · ES5
    ต้องโหลดตามลำดับ app1 → app7 และอัปโหลดทุกไฟล์พร้อมกันเสมอ */
 'use strict';
-if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '21fc8cb9') (window.APP_PART_BAD = window.APP_PART_BAD || []).push('app2-pages.js'); else APP_PARTS.push('pages');
+if (typeof APP_BUILD === 'undefined' || APP_BUILD !== 'a59c723d') (window.APP_PART_BAD = window.APP_PART_BAD || []).push('app2-pages.js'); else APP_PARTS.push('pages');
 
   /* =====================================================================
      หน้าสาธารณะ
@@ -590,10 +590,19 @@ if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '21fc8cb9') (window.APP_PA
     return t.length > 46 ? t.slice(0, 44) + '…' : t;
   }
   function canSeeLink(l, sy) { if (S.com) return !!l.url && l.vis !== 'private' && sy.vis !== 'private'; return S.admin || (l.vis === 'public' && sy.vis === 'public' && l.url); }
+  /** ลิงก์หลักของการ์ด: เว็บ (Vercel/Netlify/GitHub Pages/เว็บไซต์) › GAS Web App › ลิงก์อื่น › GitHub */
   function primaryLink(sy) {
-    var webs = ['vercel', 'netlify', 'pages', 'web'];
-    for (var i = 0; i < sy.links.length; i++) { var l = sy.links[i]; if (l.url && webs.indexOf(l.type) > -1 && canSeeLink(l, sy)) return l; }
+    var order = [['vercel', 'netlify', 'pages', 'web'], ['gas'], ['sheet', 'doc', 'line', 'other'], ['github']];
+    for (var g = 0; g < order.length; g++) for (var i = 0; i < sy.links.length; i++) { var l = sy.links[i]; if (l.url && order[g].indexOf(l.type) > -1 && canSeeLink(l, sy)) return l; }
     return null;
+  }
+  function openLabel(l) { return ['vercel', 'netlify', 'pages', 'web', 'gas'].indexOf(l.type) > -1 ? 'เปิดระบบ' : 'เปิด ' + (LTYPE[l.type] || LTYPE.other).t; }
+  function canEmbed(l) { return ['github', 'line'].indexOf(l.type) < 0; }
+  function sysBtns(sy) {
+    var pl = primaryLink(sy);
+    if (!pl) return sy.links.some(function (l) { return l.url || l.locked; }) && sy.links.some(function (l) { return !canSeeLink(l, sy); }) ? '<span class="btn ghost-lock" aria-disabled="true">' + ic('lock', 16) + ' เปิดได้เฉพาะกรรมการ</span>' : '';
+    return '<a class="btn primary" href="' + esc(pl.url) + '" target="_blank" rel="noopener">' + ic('ext', 16) + ' ' + openLabel(pl) + '</a>' +
+      (sy.embed && canEmbed(pl) ? '<button class="btn" data-act="sys-preview" data-id="' + sy.id + '">' + ic('eye', 16) + ' ดูตัวอย่างในหน้านี้</button>' : '');
   }
   function guessType(u) {
     u = String(u || '');
@@ -626,12 +635,12 @@ if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '21fc8cb9') (window.APP_PA
       (sy.tech.length ? '<div class="row" style="gap:4px">' + sy.tech.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
       (sy.ind.length ? '<div class="row" style="gap:4px"><span class="small muted">ตัวชี้วัด PA</span>' + indChips(sy.ind) + '</div>' : '') +
       '<div class="links">' + (linksHtml(sy) || '<span class="small muted">ยังไม่มีลิงก์ที่เปิดเผย</span>') + '</div>' +
-      '<div class="row">' + (pl ? '<a class="btn primary" href="' + esc(pl.url) + '" target="_blank" rel="noopener">' + ic('ext', 16) + ' เปิดระบบ</a>' : '') + (pl && sy.embed ? '<button class="btn" data-act="sys-preview" data-id="' + sy.id + '">' + ic('eye', 16) + ' ดูตัวอย่างในหน้านี้</button>' : '') + '</div></article>';
+      '<div class="row">' + sysBtns(sy) + '</div></article>';
   }
   function sysPreview(id) {
     var sy = findBy(C().systems, 'id', id), pl = sy && primaryLink(sy); if (!pl) return;
     openModal('ตัวอย่าง: ' + esc(sy.name), '<div class="frame-live"><iframe src="' + esc(pl.url) + '" title="' + esc(sy.name) + '" loading="lazy" referrerpolicy="no-referrer"></iframe></div><p class="small muted">ถ้าหน้าต่างว่างเปล่า แปลว่าเว็บนั้นไม่อนุญาตให้ฝังในเว็บอื่น ให้กด "เปิดระบบในแท็บใหม่"</p>',
-      '<a class="btn primary" href="' + esc(pl.url) + '" target="_blank" rel="noopener">' + ic('ext', 16) + ' เปิดระบบในแท็บใหม่</a><button class="btn" data-act="close-modal">ปิด</button>', true);
+      '<a class="btn primary" href="' + esc(pl.url) + '" target="_blank" rel="noopener">' + ic('ext', 16) + ' ' + openLabel(pl) + 'ในแท็บใหม่</a><button class="btn" data-act="close-modal">ปิด</button>', true);
   }
 
   /* ---------- รางวัล เกียรติบัตร การอบรม ---------- */
