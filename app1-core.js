@@ -1,7 +1,7 @@
-/* แฟ้มผลงานและการประเมินครู — app1-core.js (ส่วนที่ 1/7) · build 21fc8cb9 · ES5
+/* แฟ้มผลงานและการประเมินครู — app1-core.js (ส่วนที่ 1/7) · build a59c723d · ES5
    ต้องโหลดตามลำดับ app1 → app7 และอัปโหลดทุกไฟล์พร้อมกันเสมอ */
 'use strict';
-var APP_BUILD = '21fc8cb9', APP_PARTS = ['core'];
+var APP_BUILD = 'a59c723d', APP_PARTS = ['core'];
 
   var ICON = {
     home: '<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
