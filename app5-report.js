@@ -1,7 +1,7 @@
-/* แฟ้มผลงานและการประเมินครู — app5-report.js (ส่วนที่ 5/7) · build 21fc8cb9 · ES5
+/* แฟ้มผลงานและการประเมินครู — app5-report.js (ส่วนที่ 5/7) · build a59c723d · ES5
    ต้องโหลดตามลำดับ app1 → app7 และอัปโหลดทุกไฟล์พร้อมกันเสมอ */
 'use strict';
-if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '21fc8cb9') (window.APP_PART_BAD = window.APP_PART_BAD || []).push('app5-report.js'); else APP_PARTS.push('report');
+if (typeof APP_BUILD === 'undefined' || APP_BUILD !== 'a59c723d') (window.APP_PART_BAD = window.APP_PART_BAD || []).push('app5-report.js'); else APP_PARTS.push('report');
   /* =====================================================================
      เฟส 6: สถิติและกราฟ · รายงาน PDF · โหมดนำเสนอ · ตรวจสอบเอกสารด้วย QR
      ===================================================================== */
