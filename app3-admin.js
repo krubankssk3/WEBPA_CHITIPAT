@@ -1,7 +1,7 @@
-/* แฟ้มผลงานและการประเมินครู — app3-admin.js (ส่วนที่ 3/7) · build 21fc8cb9 · ES5
+/* แฟ้มผลงานและการประเมินครู — app3-admin.js (ส่วนที่ 3/7) · build a59c723d · ES5
    ต้องโหลดตามลำดับ app1 → app7 และอัปโหลดทุกไฟล์พร้อมกันเสมอ */
 'use strict';
-if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '21fc8cb9') (window.APP_PART_BAD = window.APP_PART_BAD || []).push('app3-admin.js'); else APP_PARTS.push('admin');
+if (typeof APP_BUILD === 'undefined' || APP_BUILD !== 'a59c723d') (window.APP_PART_BAD = window.APP_PART_BAD || []).push('app3-admin.js'); else APP_PARTS.push('admin');
 
   /* =====================================================================
      เฟส 2: หลังบ้าน — ผลงาน อัลบั้มภาพ วิดีโอ รางวัล ระบบที่จัดทำ สไลด์ภาพปก
