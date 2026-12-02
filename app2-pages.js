@@ -1,7 +1,7 @@
-/* แฟ้มผลงานและการประเมินครู — app2-pages.js (ส่วนที่ 2/7) · build 9989e7e3 · ES5
+/* แฟ้มผลงานและการประเมินครู — app2-pages.js (ส่วนที่ 2/7) · build 21fc8cb9 · ES5
    ต้องโหลดตามลำดับ app1 → app7 และอัปโหลดทุกไฟล์พร้อมกันเสมอ */
 'use strict';
-if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '9989e7e3') (window.APP_PART_BAD = window.APP_PART_BAD || []).push('app2-pages.js'); else APP_PARTS.push('pages');
+if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '21fc8cb9') (window.APP_PART_BAD = window.APP_PART_BAD || []).push('app2-pages.js'); else APP_PARTS.push('pages');
 
   /* =====================================================================
      หน้าสาธารณะ
