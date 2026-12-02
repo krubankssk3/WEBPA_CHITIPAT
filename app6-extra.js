@@ -1,7 +1,7 @@
-/* แฟ้มผลงานและการประเมินครู — app6-extra.js (ส่วนที่ 6/7) · build 21fc8cb9 · ES5
+/* แฟ้มผลงานและการประเมินครู — app6-extra.js (ส่วนที่ 6/7) · build a59c723d · ES5
    ต้องโหลดตามลำดับ app1 → app7 และอัปโหลดทุกไฟล์พร้อมกันเสมอ */
 'use strict';
-if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '21fc8cb9') (window.APP_PART_BAD = window.APP_PART_BAD || []).push('app6-extra.js'); else APP_PARTS.push('extra');
+if (typeof APP_BUILD === 'undefined' || APP_BUILD !== 'a59c723d') (window.APP_PART_BAD = window.APP_PART_BAD || []).push('app6-extra.js'); else APP_PARTS.push('extra');
   /* =====================================================================
      เฟส 8: คำขอหลักฐานจากกรรมการ · คำนวณผลก่อน–หลังเรียน · เช็กลิสต์ก่อนส่ง
             เชื่อมข้อมูลจากระบบที่จัดทำ · ผู้ช่วย AI · ภาพรวมเพิ่มเติม
