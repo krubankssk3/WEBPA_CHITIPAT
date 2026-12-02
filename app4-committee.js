@@ -1,7 +1,7 @@
-/* แฟ้มผลงานและการประเมินครู — app4-committee.js (ส่วนที่ 4/7) · build 21fc8cb9 · ES5
+/* แฟ้มผลงานและการประเมินครู — app4-committee.js (ส่วนที่ 4/7) · build a59c723d · ES5
    ต้องโหลดตามลำดับ app1 → app7 และอัปโหลดทุกไฟล์พร้อมกันเสมอ */
 'use strict';
-if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '21fc8cb9') (window.APP_PART_BAD = window.APP_PART_BAD || []).push('app4-committee.js'); else APP_PARTS.push('committee');
+if (typeof APP_BUILD === 'undefined' || APP_BUILD !== 'a59c723d') (window.APP_PART_BAD = window.APP_PART_BAD || []).push('app4-committee.js'); else APP_PARTS.push('committee');
   /* =====================================================================
      เฟส 4: คณะกรรมการประเมิน PA (ปีงบละ 3 คน) · เข้าระบบด้วยรหัส
      ให้คะแนนแบบ PA2 · ลงลายมือชื่อ · สรุปผล PA3 · ฉบับพิมพ์
