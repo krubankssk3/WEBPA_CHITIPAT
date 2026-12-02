@@ -1,14 +1,14 @@
-/* แฟ้มผลงานและการประเมินครู — app7-main.js (ส่วนที่ 7/7) · build 21fc8cb9 · ES5
+/* แฟ้มผลงานและการประเมินครู — app7-main.js (ส่วนที่ 7/7) · build a59c723d · ES5
    ต้องโหลดตามลำดับ app1 → app7 และอัปโหลดทุกไฟล์พร้อมกันเสมอ */
 'use strict';
-if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '21fc8cb9') (window.APP_PART_BAD = window.APP_PART_BAD || []).push('app7-main.js'); else APP_PARTS.push('main');
+if (typeof APP_BUILD === 'undefined' || APP_BUILD !== 'a59c723d') (window.APP_PART_BAD = window.APP_PART_BAD || []).push('app7-main.js'); else APP_PARTS.push('main');
 
 function appPartsOk() {
   var files = ["app1-core.js","app2-pages.js","app3-admin.js","app4-committee.js","app5-report.js","app6-extra.js","app7-main.js"], need = ["core","pages","admin","committee","report","extra","main"], bad = (window.APP_PART_BAD || []).slice();
-  if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '21fc8cb9') bad.push(files[0]);
+  if (typeof APP_BUILD === 'undefined' || APP_BUILD !== 'a59c723d') bad.push(files[0]);
   need.forEach(function (n, i) { if (typeof APP_PARTS === 'undefined' || APP_PARTS.indexOf(n) < 0) { if (bad.indexOf(files[i]) < 0 && n !== 'main') bad.push(files[i]); } });
   if (!bad.length) return true;
-  var el = document.getElementById('app'); if (el) el.innerHTML = '<div style="max-width:620px;margin:60px auto;padding:24px;border:1px solid #e5c07b;border-radius:14px;background:#fff8e6;font:16px/1.7 sans-serif;color:#5a4300"><b>ไฟล์ระบบไม่ครบหรือคนละรุ่นกัน</b><br>ไฟล์ที่ต้องอัปโหลดใหม่ให้ตรงรุ่น 21fc8cb9: ' + bad.join(', ') + '<br><small>อัปโหลดไฟล์ app1–app7 และ index.html ชุดเดียวกันทั้งหมด แล้วกด Ctrl+F5</small></div>';
+  var el = document.getElementById('app'); if (el) el.innerHTML = '<div style="max-width:620px;margin:60px auto;padding:24px;border:1px solid #e5c07b;border-radius:14px;background:#fff8e6;font:16px/1.7 sans-serif;color:#5a4300"><b>ไฟล์ระบบไม่ครบหรือคนละรุ่นกัน</b><br>ไฟล์ที่ต้องอัปโหลดใหม่ให้ตรงรุ่น a59c723d: ' + bad.join(', ') + '<br><small>อัปโหลดไฟล์ app1–app7 และ index.html ชุดเดียวกันทั้งหมด แล้วกด Ctrl+F5</small></div>';
   return false;
 }
 if (!appPartsOk()) throw new Error('ไฟล์ระบบไม่ครบหรือคนละรุ่น');
