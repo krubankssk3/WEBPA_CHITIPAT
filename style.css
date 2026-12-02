@@ -1380,3 +1380,46 @@ img.fr{scale:var(--fz,1);transform-origin:var(--fo,50% 50%)}
 .stg-th .iph-x{top:-6px;right:-6px}
 img.fr{transform-origin:var(--fo,50% 50%)}
 .fr-pv{max-width:100%;min-width:0}.fr-pvs>.fr-pv{flex:0 1 auto}
+
+/* ===== เล่มเอกสาร PDF ===== */
+.ds-row.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:980px){.ds-row.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.ds-row.n4 .ds-step::after{display:none}}
+@media (max-width:760px){.ds-row.n4{grid-template-columns:minmax(0,1fr)}}
+.bk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:18px}
+@media (max-width:520px){.bk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.bk-card{display:flex;flex-direction:column;gap:8px;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:0}
+.bk-card .t{font-weight:600;font-size:14.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bk-card .m{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bk-cover{position:relative;aspect-ratio:1/1.414;border-radius:6px 10px 10px 6px;overflow:hidden;background:var(--surface-2);box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 24px -12px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
+.bk-cover::after{content:"";position:absolute;inset:0 auto 0 0;width:10px;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,0));pointer-events:none;z-index:3}
+.bk-card:hover .bk-cover,.bk-card:focus-visible .bk-cover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 2px 4px rgba(0,0,0,.1),0 18px 30px -14px rgba(0,0,0,.45)}
+.calm .bk-card:hover .bk-cover{transform:none}
+@media (prefers-reduced-motion:reduce){.bk-cover{transition:none}.bk-card:hover .bk-cover{transform:none}}
+.bk-cover>img,.bk-cover .fr-img,.bk-cover>.bk-th{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;background:#fff}
+.bk-gen{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;padding:14% 12% 10%;background:linear-gradient(160deg,hsl(var(--h) 55% 34%),hsl(var(--h) 60% 20%));color:#fff}
+.bk-gen::before{content:"";position:absolute;inset:6%;border:1px solid rgba(255,255,255,.35);border-radius:4px;pointer-events:none}
+.bk-k{font-size:11px;letter-spacing:.04em;opacity:.85}
+.bk-tt{font-family:var(--f-display);font-size:clamp(18px,2.4vw,26px);line-height:1.15;margin-top:8%}
+.bk-nm{font-size:12px;line-height:1.45;opacity:.92;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.bk-ft{margin-top:auto;font-size:11px;opacity:.8;border-top:1px solid rgba(255,255,255,.3);padding-top:6px}
+.bk-lock{position:absolute;right:8px;top:8px;z-index:4;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55);color:#fff}
+.bk-cover.mini{width:56px;border-radius:3px 6px 6px 3px}
+.bk-cover.mini .bk-gen{padding:10% 8%;gap:2px}.bk-cover.mini .bk-k,.bk-cover.mini .bk-nm,.bk-cover.mini .bk-ft{display:none}.bk-cover.mini .bk-tt{font-size:10px;margin-top:20%}
+.bk-cover.mini .bk-lock{width:18px;height:18px;right:3px;top:3px}.bk-cover.mini .bk-lock svg{width:10px;height:10px}
+.bk-cover.big{width:min(260px,70vw);margin:0 auto}
+.bk-view{position:relative;width:100%;height:min(72vh,820px);border-radius:10px;overflow:hidden;background:var(--surface-2);border:1px solid var(--line)}
+.bk-view iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bk-solo{padding:10px 0}
+.modal.bk-modal{max-width:min(1040px,96vw)}
+.bk-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+@media (max-width:900px){.bk-slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bk-slot{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;background:var(--surface);font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.bk-slot svg{color:var(--muted)}
+.bk-slot.ok{border-style:solid;border-color:color-mix(in srgb,var(--good,#16a34a) 45%,var(--line));background:color-mix(in srgb,var(--good,#16a34a) 7%,var(--surface))}
+.bk-slot.ok svg{color:var(--good,#16a34a)}
+.bk-slot:hover{border-color:var(--accent)}
+@media print{.bk-view{display:none}}
+.bk-filt .seg{max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+.bk-filt .seg::-webkit-scrollbar{display:none}
+.bk-filt .seg button{white-space:nowrap;flex:none}
+.bk-meta svg{vertical-align:-2px}
