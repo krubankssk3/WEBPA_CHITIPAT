@@ -1,7 +1,7 @@
-/* แฟ้มผลงานและการประเมินครู — app5-report.js (ส่วนที่ 5/7) · build 9989e7e3 · ES5
+/* แฟ้มผลงานและการประเมินครู — app5-report.js (ส่วนที่ 5/7) · build 21fc8cb9 · ES5
    ต้องโหลดตามลำดับ app1 → app7 และอัปโหลดทุกไฟล์พร้อมกันเสมอ */
 'use strict';
-if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '9989e7e3') (window.APP_PART_BAD = window.APP_PART_BAD || []).push('app5-report.js'); else APP_PARTS.push('report');
+if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '21fc8cb9') (window.APP_PART_BAD = window.APP_PART_BAD || []).push('app5-report.js'); else APP_PARTS.push('report');
   /* =====================================================================
      เฟส 6: สถิติและกราฟ · รายงาน PDF · โหมดนำเสนอ · ตรวจสอบเอกสารด้วย QR
      ===================================================================== */
@@ -839,4 +839,3 @@ if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '9989e7e3') (window.APP_PA
     if (nk) { var n = {}; n[nk] = t.checked; adminCall('opsSave', { cfg: { notify: n } }, (t.checked ? 'เปิด' : 'ปิด') + 'การแจ้งเตือน “' + NOTIFY_T[nk][0] + '” แล้ว', function (res) { setOps(res); }, false); }
   });
   document.addEventListener('submit', function (e) { if (e.target.id === 'otp-form') { e.preventDefault(); otpGo(); } });
-
