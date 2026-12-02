@@ -1454,3 +1454,33 @@ img.fr{transform-origin:var(--fo,50% 50%)}
 .std-tbl th:nth-child(1){width:21%}.std-tbl th:nth-child(2){width:31%}.std-tbl th:nth-child(3){width:24%}.std-tbl th:nth-child(4){width:24%}
 .std-tbl td{overflow-wrap:anywhere}
 @media print{.std-tbl{min-width:0}}
+
+/* ===== ID Plan บทที่ 2–3 ===== */
+.idp-doc h2.idp-ch{font-size:20px;text-align:center;margin:6px 0 12px}
+.idp-doc h3{margin-top:16px}
+.idp-doc h4{margin:14px 0 6px;font-size:15.5px}
+.idp-doc h5{margin:10px 0 4px;font-size:14.5px}
+.idp-doc .idp-p{white-space:pre-line;margin:0 0 6px;text-indent:2em}
+.idp-list{margin:2px 0 8px;padding-left:1.6em;display:flex;flex-direction:column;gap:2px}
+.idp-car li{margin-bottom:4px}
+.idp-duties{padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+.idp-duties .idp-list{list-style:"- "}
+.idp-tbl td,.idp-tbl th,.idp-plan td,.idp-plan th{vertical-align:top;font-size:13.5px}
+.idp-plan{table-layout:fixed;width:100%;min-width:860px}
+.idp-plan th{text-align:center;font-size:13px}
+.idp-plan th:nth-child(1){width:42px}.idp-plan thead tr:first-child th:nth-child(2){width:17%}.idp-plan thead tr:first-child th:nth-child(3){width:27%}.idp-plan thead tr:first-child th:nth-child(5){width:12%}.idp-plan thead tr:first-child th:nth-child(6){width:21%}
+.idp-plan .idp-list{padding-left:1.1em;margin:0}
+.idp-when{white-space:normal;font-size:12.5px}
+.idp-sign{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.cmt-lines{height:44px;border-bottom:1px dotted var(--line);margin:4px 0 18px;background:repeating-linear-gradient(transparent 0 21px,var(--line) 21px 22px)}
+.idp-ed{display:flex;flex-direction:column;gap:10px}
+.idp-rows{display:flex;flex-direction:column;gap:6px}
+.idp-row{display:grid;gap:6px;align-items:center}
+.idp-row.r5{grid-template-columns:110px minmax(0,1fr) 90px 70px 90px auto}
+.idp-row.r3{grid-template-columns:minmax(0,1fr) 140px 80px auto}
+.idp-duty{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:10px;background:var(--surface-2)}
+.idp-goal{display:flex;flex-direction:column;gap:8px}
+.std-up svg{transform:rotate(90deg)}
+@media (max-width:760px){.idp-row.r5{grid-template-columns:1fr 1fr}.idp-row.r5 input:nth-child(2){grid-column:1/-1}.idp-row.r3{grid-template-columns:1fr 1fr}.idp-row.r3 input:first-child{grid-column:1/-1}}
+@media print{.idp-pb{break-before:page}.idp-plan{min-width:0}.idp-doc h2.idp-ch{font-size:16pt}.idp-tbl td,.idp-plan td{font-size:10.5pt}}
+.idp-plan th,.idp-tbl th{white-space:normal;line-height:1.35}
