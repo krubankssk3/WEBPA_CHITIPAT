@@ -1484,3 +1484,4 @@ img.fr{transform-origin:var(--fo,50% 50%)}
 @media (max-width:760px){.idp-row.r5{grid-template-columns:1fr 1fr}.idp-row.r5 input:nth-child(2){grid-column:1/-1}.idp-row.r3{grid-template-columns:1fr 1fr}.idp-row.r3 input:first-child{grid-column:1/-1}}
 @media print{.idp-pb{break-before:page}.idp-plan{min-width:0}.idp-doc h2.idp-ch{font-size:16pt}.idp-tbl td,.idp-plan td{font-size:10.5pt}}
 .idp-plan th,.idp-tbl th{white-space:normal;line-height:1.35}
+.btn.ghost-lock{opacity:.7;cursor:default;border-style:dashed}
