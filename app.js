@@ -1710,7 +1710,7 @@
         var inds = pa.ind.filter(function (x) { return indSide(x.code) === sd; });
         var rows = inds.map(function (x) {
           var ev = evButtons(evidenceOf(x.code, S.fy));
-          return '<div class="indi"><span class="code">' + x.code + '</span><div><div class="nm">' + esc(indName(x.code)) + '</div>' +
+          return '<div class="indi"><span class="code">' + x.code + '</span><div><div class="nm">' + esc(indName(x.code)) + '</div>' + agLinkHtml(S.fy, x.code) +
             '<div class="tri"><div><b>งาน (Tasks)</b>' + txt(x.task) + '</div><div><b>ผลลัพธ์ (Outcomes)</b>' + txt(x.out) + '</div><div><b>ตัวชี้วัด (Indicators)</b>' + txt(x.kpi) + '</div></div>' +
             indPhotos(x) + '<div class="evid"><span class="small muted">หลักฐาน:</span>' + (ev || '<span class="small muted">ยังไม่มี</span>') + '</div></div></div>';
         }).join('');
@@ -1757,7 +1757,7 @@
       '<section><h3>ผู้จัดทำข้อตกลง</h3><dl class="kvlist"><dt>ชื่อ–สกุล</dt><dd>' + esc(s.name) + '</dd><dt>ตำแหน่ง</dt><dd>' + esc(s.position) + ' · ' + rankName(a.rank) + '</dd><dt>สถานศึกษา</dt><dd>' + esc(s.school) + ' สังกัด ' + esc(s.area) + '</dd><dt>อัตราเงินเดือน</dt><dd class="muted">ไม่แสดงในหน้าเว็บ</dd></dl>' +
         '<div class="rooms">' + ROOMS.map(function (r) { return '<span class="room' + (a.room === r ? ' on' : '') + '">' + ic(a.room === r ? 'check' : 'x', 13) + ' ' + r + '</span>'; }).join('') + '</div></section>' +
       '<section><h3>ส่วนที่ 1 ข้อตกลงในการพัฒนางานตามมาตรฐานตำแหน่ง</h3><h4>1. ภาระงาน</h4><p class="small muted">1.1 ชั่วโมงสอนตามตารางสอน (ชั่วโมง/สัปดาห์)</p><div class="grid2" style="align-items:start">' + teach + '</div><div class="grid3" style="align-items:start;margin-top:12px">' + others + '</div><div class="grid2" style="margin-top:12px">' + totals + '</div>' +
-        '<h4 style="margin-top:18px">2. งานที่จะปฏิบัติตามมาตรฐานตำแหน่ง</h4><div class="tbl-wrap"><table class="tbl doc-tbl part1"><thead><tr><th style="width:26%">ตัวชี้วัด</th><th>งาน (Tasks)</th><th>ผลลัพธ์ (Outcomes)</th><th>ตัวชี้วัด (Indicators)</th></tr></thead><tbody>' + part1 + '</tbody></table></div></section>' +
+        agStdDoc(a, part1) + '</section>' +
       '<section><h3>ส่วนที่ 2 ข้อตกลงในการพัฒนางานที่เป็นประเด็นท้าทายในการพัฒนาผลลัพธ์การเรียนรู้ของผู้เรียน</h3><p><b>ประเด็นท้าทาย</b> ' + txt(c.title, '-') + '</p><p style="white-space:pre-line"><b>1. สภาพปัญหา</b> ' + txt(c.problem, '-') + '</p><p><b>2. วิธีการดำเนินการให้บรรลุผล</b></p>' + (c.steps.length ? '<ol>' + c.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '<p class="muted">-</p>') +
         '<p><b>3. ผลลัพธ์การพัฒนาที่คาดหวัง</b></p><div class="grid2"><div class="note"><b>3.1 เชิงปริมาณ</b><br>' + txt(c.quant, '-') + '</div><div class="note"><b>3.2 เชิงคุณภาพ</b><br>' + txt(c.qual, '-') + '</div></div></section>' +
       '<section class="sign-row"><div><span class="small muted">ผู้จัดทำข้อตกลง</span><div class="sig-line"></div><b>(' + esc(s.name) + ')</b><span class="small">ตำแหน่ง ' + esc(s.position) + '</span><span class="small muted">' + (a.signedAt ? 'วันที่ ' + fd(a.signedAt) : 'วันที่ ........................') + '</span></div>' +
@@ -1767,7 +1767,7 @@
     var d = docsOf(S.fy); if (!d) return docsWait('agreement', 'ข้อตกลง PA');
     if (d.agree.hidden || d.agree.locked) return hiddenDoc('agreement', d.agree, 'ข้อตกลง PA ');
     return pub('pa', docStrip('agreement') +
-      '<div class="row" style="justify-content:space-between;margin:16px 0 10px"><div><h1 style="font-size:24px">ข้อตกลงในการพัฒนางาน ปีงบประมาณ ' + S.fy + '</h1><p class="muted small">จัดทำและเสนอผู้บริหารต้นปีงบประมาณ · ส่วนที่ 1 ข้อ 2 และส่วนที่ 2 ใช้ข้อความชุดเดียวกับแฟ้ม PA</p></div><div class="row"><button class="btn" data-act="print">' + ic('print', 16) + ' พิมพ์ / บันทึก PDF</button>' + (S.admin ? '<a class="btn primary" href="#admin-agreement">' + ic('edit', 16) + ' แก้ไข</a>' : '') + '</div></div>' + agreeDoc(d));
+      '<div class="row" style="justify-content:space-between;margin:16px 0 10px"><div><h1 style="font-size:24px">ข้อตกลงในการพัฒนางาน ปีงบประมาณ ' + S.fy + '</h1><p class="muted small">จัดทำและเสนอผู้บริหารต้นปีงบประมาณ · ส่วนที่ 2 ใช้ข้อความชุดเดียวกับแฟ้ม PA · งานแต่ละข้อผูกกับตัวชี้วัดที่ใช้ประเมิน</p></div><div class="row"><button class="btn" data-act="print">' + ic('print', 16) + ' พิมพ์ / บันทึก PDF</button>' + (S.admin ? '<a class="btn primary" href="#admin-agreement">' + ic('edit', 16) + ' แก้ไข</a>' : '') + '</div></div>' + agreeDoc(d));
   }
 
   /* ---------- หน้าสาธารณะ: ID Plan ---------- */
@@ -1811,11 +1811,11 @@
         else slots += '<label class="slot empty" for="indup-' + x.code + '">' + ic('plus', 24) + '<span>เพิ่มรูป ช่องที่ ' + (i + 1) + '</span></label>';
       }
       return '<div class="card pa-card" id="pa-' + x.code.replace('.', '-') + '"><div class="pa-card-h"><span class="code">' + x.code + '</span><div style="flex:1;min-width:220px"><b>' + esc(indName(x.code)) + '</b><div class="small muted">' + (x.task ? esc(x.task.length > 120 ? x.task.slice(0, 120) + '…' : x.task) : '<span style="color:var(--warn)">ยังไม่ได้เขียนงาน ผลลัพธ์ ตัวชี้วัด</span>') + '</div></div>' +
-        (filled(x) ? '<span class="pill good">เขียนครบ</span>' : '<span class="pill off">ยังไม่ครบ</span>') + '<span class="pill ' + (n ? 'good' : 'warn') + '">หลักฐาน ' + n + ' ชิ้น</span><button class="btn sm" data-act="pa-edit" data-k="' + x.code + '">' + ic('edit', 15) + ' เขียนข้อความ</button></div>' +
+        (filled(x) ? '<span class="pill good">เขียนครบ</span>' : '<span class="pill off">ยังไม่ครบ</span>') + agPill(x.code) + '<span class="pill ' + (n ? 'good' : 'warn') + '">หลักฐาน ' + n + ' ชิ้น</span><button class="btn sm" data-act="pa-edit" data-k="' + x.code + '">' + ic('edit', 15) + ' เขียนข้อความ</button></div>' +
         '<div class="ph-label">' + ic('image', 14) + ' ภาพประกอบ ' + x.photos.length + '/6 · กดช่องว่างเพื่อเพิ่ม เลือกหลายรูปพร้อมกันได้</div><div class="slots">' + slots + '</div><input type="file" id="indup-' + x.code + '" data-indup="' + x.code + '" accept="' + upAccept('paphoto') + '" multiple style="display:none"></div>';
     }).join('');
     var sideNav = '<div class="row" style="gap:4px">' + pa.ind.map(function (x) { return '<a class="chip ' + (filled(x) ? 'ind' : '') + '" href="javascript:void 0" data-act="pa-jump" data-k="' + x.code + '">' + x.code + '</a>'; }).join('') + '</div>';
-    return adminShell('admin-pa', 'แฟ้ม PA ปีงบประมาณ ' + S.fy, 'งาน ผลลัพธ์ ตัวชี้วัด 15 ข้อ ภาพประกอบข้อละ 6 ช่อง และประเด็นท้าทาย · ข้อความชุดนี้ใช้ในแบบข้อตกลงด้วย',
+    return adminShell('admin-pa', 'แฟ้ม PA ปีงบประมาณ ' + S.fy, 'งาน ผลลัพธ์ ตัวชี้วัด 15 ข้อ ภาพประกอบข้อละ 6 ช่อง และประเด็นท้าทาย · ดึงข้อความจากงานในข้อตกลง PA1 ที่ผูกไว้ได้',
       '<button class="btn" data-act="docs-copy" data-k="pa">' + ic('copy', 16) + ' คัดลอกข้อความจากปี ' + (S.fy - 1) + '</button><a class="btn" href="#pa">' + ic('eye', 16) + ' ดูแบบสาธารณะ</a>',
       docStrip('pa') +
       '<div class="grid4" style="margin-top:14px"><div class="kpi"><span class="l">เขียนข้อความครบ</span><span class="v">' + nFill + ' / 15</span>' + prog(nFill / 15 * 100, nFill === 15 ? 'good' : '') + '</div><div class="kpi"><span class="l">ภาพประกอบ</span><span class="v">' + nPh + ' / 90</span></div><div class="kpi"><span class="l">ประเด็นท้าทาย</span><span class="v" style="font-size:18px">' + (c.title ? 'เขียนแล้ว' : 'ยังไม่เขียน') + '</span></div>' +
@@ -1828,7 +1828,7 @@
     var x = find(docsOf(S.fy).pa.ind, 'code', code); if (!x) return;
     var ev = evidenceOf(code, S.fy);
     openModal('ตัวชี้วัด ' + code + ' ' + esc(indName(code)),
-      aiStrip('ind', code) + '<div class="field"><label for="pe-task">งาน (Tasks) ที่จะปฏิบัติ</label><textarea id="pe-task" class="inp" rows="4">' + esc(x.task) + '</textarea></div>' +
+      aiStrip('ind', code) + stdPullBox(code) + '<div class="field"><label for="pe-task">งาน (Tasks) ที่จะปฏิบัติ</label><textarea id="pe-task" class="inp" rows="4">' + esc(x.task) + '</textarea></div>' +
       '<div class="field"><label for="pe-out">ผลลัพธ์ (Outcomes) ที่คาดหวัง</label><textarea id="pe-out" class="inp" rows="3">' + esc(x.out) + '</textarea></div>' +
       '<div class="field"><label for="pe-kpi">ตัวชี้วัด (Indicators)</label><textarea id="pe-kpi" class="inp" rows="3">' + esc(x.kpi) + '</textarea></div>' +
       '<div class="note small">' + ic('folder', 14) + ' หลักฐานที่ผูกตัวชี้วัดนี้ในปีงบ ' + S.fy + ': ' + (ev.length ? ev.map(function (e) { return esc(e.title); }).join(' · ') : 'ยังไม่มี เพิ่มได้จากคลังผลงาน วิดีโอ รางวัล โดยติ๊กตัวชี้วัด ' + code) + '</div><div id="f-err"></div>',
@@ -1914,7 +1914,7 @@
         '<div class="grid3"><div class="field"><label for="ag-apv">ชื่อผู้บริหาร</label><input id="ag-apv" class="inp" data-ag="approver" value="' + esc(a.approver) + '"></div><div class="field"><label for="ag-apvpos">ตำแหน่งผู้บริหาร</label><input id="ag-apvpos" class="inp" data-ag="approverPos" value="' + esc(a.approverPos) + '"></div><div class="field"><label for="ag-op">ความเห็นผู้บริหาร</label>' + sel('ag-op', OPINIONS, a.opinion, ' data-ag="opinion"') + '</div></div>' +
         '<div class="grid2"><div class="field"><label for="ag-apd">วันที่ผู้บริหารเห็นชอบ</label><input id="ag-apd" type="date" class="inp" data-ag="approvedAt" value="' + a.approvedAt + '"></div><div class="field"><label for="ag-note">ข้อเสนอแนะของผู้บริหาร (ถ้ามี)</label><input id="ag-note" class="inp" data-ag="note" value="' + esc(a.note) + '"></div></div></div>' +
       '<h3 style="margin:20px 0 10px">ส่วนที่ 1 ข้อ 1 ภาระงาน (ชั่วโมง/สัปดาห์)</h3><div class="grid2" style="align-items:start">' + teach + '</div><div class="grid3" style="align-items:start;margin-top:14px">' + others + '</div><div class="grid2" style="margin-top:14px">' + tot + '</div>' +
-      '<div class="card" style="margin-top:16px;display:flex;flex-direction:column;gap:8px"><h3>ส่วนที่ 1 ข้อ 2 และส่วนที่ 2</h3><p class="small muted">งาน ผลลัพธ์ ตัวชี้วัด 15 ข้อ และประเด็นท้าทาย เขียนที่แฟ้ม PA ของปีนี้ที่เดียว เอกสารข้อตกลงจะดึงข้อความชุดเดียวกัน ไม่ต้องพิมพ์ซ้ำ</p><div class="row"><a class="btn" href="#admin-pa">' + ic('file', 16) + ' แก้ไขในแฟ้ม PA</a><span class="small muted">เขียนครบ ' + nFill + ' จาก 15 ข้อ</span></div></div>' + docSaveBar(dr.dirty, 'ag'));
+      agStdEditor(a) + '<div class="card" style="margin-top:16px;display:flex;flex-direction:column;gap:8px"><h3>ส่วนที่ 2 ประเด็นท้าทาย</h3><p class="small muted">ประเด็นท้าทายเขียนที่แฟ้ม PA ของปีนี้ที่เดียว เอกสารข้อตกลงจะดึงข้อความชุดเดียวกัน ไม่ต้องพิมพ์ซ้ำ</p><div class="row"><a class="btn" href="#admin-pa">' + ic('file', 16) + ' แก้ไขในแฟ้ม PA</a><span class="small muted">ตัวชี้วัด 15 ข้อในแฟ้ม PA เขียนครบ ' + nFill + ' ข้อ</span></div></div>' + docSaveBar(dr.dirty, 'ag'));
   }
   function saveAgree(status) {
     var dr = agDraft(), body = { fy: S.fy, kind: 'agree' };
@@ -2242,7 +2242,7 @@
   function renderComSum() { var el = $('com-sum'); if (el && S.com) el.innerHTML = comSumHtml(); }
   function evList(code) {
     var fy = S.com ? S.com.committee.fy : S.fy, docs = docsOf(fy), pa = docs && docs.pa && !docs.pa.hidden ? docs.pa : null, x = pa ? find(pa.ind, 'code', code) : null, list = evidenceOf(code, fy);
-    openModal('ตัวชี้วัด ' + code, '<p class="muted">' + esc(indName(code)) + '</p>' +
+    openModal('ตัวชี้วัด ' + code, '<p class="muted">' + esc(indName(code)) + '</p>' + agLinkHtml(fy, code, true) +
       (x ? '<div class="ev-tri"><div><b>งาน (Tasks)</b><span>' + txt(x.task) + '</span></div><div><b>ผลลัพธ์ (Outcomes)</b><span>' + txt(x.out) + '</span></div><div><b>ตัวชี้วัด (Indicators)</b><span>' + txt(x.kpi) + '</span></div></div>' : '<div class="note small">' + ic('lock', 14) + ' ไม่มีข้อความในแฟ้ม PA ให้ดู</div>') +
       '<div><b class="small">หลักฐานที่ผูกกับตัวชี้วัดนี้ (' + list.length + ')</b><div class="ev-btns" style="margin-top:6px">' + (list.length ? evButtons(list) : '<span class="small muted">ยังไม่มีหลักฐาน</span>') + '</div></div>' + (x && x.photos.length ? indPhotos(x) : ''), '', true);
   }
@@ -3188,7 +3188,7 @@
       pages.push({ t: 'ส่วนที่ 1 · ด้านที่ ' + sd + ' ' + SIDES[sd], b: '<div class="a4-scroll"><table class="tbl a4-tbl"><thead><tr><th style="width:40px">ข้อ</th><th>งาน (Tasks)</th><th>ผลลัพธ์ (Outcomes)</th><th>ตัวชี้วัด (Indicators)</th><th style="width:118px">หลักฐาน</th></tr></thead><tbody>' +
         pa.ind.filter(function (x) { return indSide(x.code) === sd; }).map(function (x) {
           var e = evidenceOf(x.code, fy);
-          return '<tr><td><b>' + x.code + '</b></td><td><b class="a4-ind">' + esc(indName(x.code)) + '</b>' + txt(x.task) + '</td><td>' + txt(x.out) + '</td><td>' + txt(x.kpi) + '</td><td class="small">' + (e.length ? e.slice(0, 4).map(function (y) { return '• ' + esc(y.title.length > 34 ? y.title.slice(0, 33) + '…' : y.title); }).join('<br>') + (e.length > 4 ? '<br>และอีก ' + (e.length - 4) + ' รายการ' : '') : '<span class="muted">–</span>') + (x.photos.length ? '<br><span class="muted">ภาพ ' + x.photos.length + ' ภาพ</span>' : '') + '</td></tr>';
+          var al = agreeLinks(fy, x.code); return '<tr><td><b>' + x.code + '</b>' + (al.length ? '<div class="small muted">ข้อตกลง ' + al.map(function (r) { return r.no; }).join(', ') + '</div>' : '') + '</td><td><b class="a4-ind">' + esc(indName(x.code)) + '</b>' + txt(x.task) + '</td><td>' + txt(x.out) + '</td><td>' + txt(x.kpi) + '</td><td class="small">' + (e.length ? e.slice(0, 4).map(function (y) { return '• ' + esc(y.title.length > 34 ? y.title.slice(0, 33) + '…' : y.title); }).join('<br>') + (e.length > 4 ? '<br>และอีก ' + (e.length - 4) + ' รายการ' : '') : '<span class="muted">–</span>') + (x.photos.length ? '<br><span class="muted">ภาพ ' + x.photos.length + ' ภาพ</span>' : '') + '</td></tr>';
         }).join('') + '</tbody></table></div>' });
     });
     var ch = pa.challenge;
@@ -4705,6 +4705,151 @@
   }
   document.addEventListener('change', function (e) { if (e.target && e.target.getAttribute && e.target.getAttribute('data-bk-auto')) bookAutoTitle(); });
   document.addEventListener('input', function (e) { if (e.target && e.target.id === 'f-title' && S.form && S.form.kind === 'books') S.form.autoTitle = false; });
+
+  /* =====================================================================
+     ข้อตกลง PA (PA1) · ส่วนที่ 1 ข้อ 2 งานที่จะปฏิบัติตามมาตรฐานตำแหน่งครู
+     งานแต่ละข้อผูกกับตัวชี้วัด PA (15 ข้อ) ที่กรรมการใช้ประเมิน
+     ===================================================================== */
+  var SIDE_DESC = {
+    1: 'การสร้างและหรือพัฒนาหลักสูตร การออกแบบการจัดการเรียนรู้ การจัดกิจกรรมการเรียนรู้ การสร้างและหรือพัฒนาสื่อ นวัตกรรม เทคโนโลยี และแหล่งเรียนรู้ การวัดและประเมินผลการจัดการเรียนรู้ การศึกษา วิเคราะห์ สังเคราะห์ เพื่อแก้ปัญหาหรือพัฒนาการเรียนรู้ การจัดบรรยากาศที่ส่งเสริมและพัฒนาผู้เรียน และการอบรมและพัฒนาคุณลักษณะที่ดีของผู้เรียน',
+    2: 'การจัดทำข้อมูลสารสนเทศของผู้เรียนและรายวิชา การดำเนินการตามระบบดูแลช่วยเหลือผู้เรียน การปฏิบัติงานวิชาการ และงานอื่น ๆ ของสถานศึกษา และการประสานความร่วมมือกับผู้ปกครอง ภาคีเครือข่าย และหรือสถานประกอบการ',
+    3: 'การพัฒนาตนเองอย่างเป็นระบบและต่อเนื่อง การมีส่วนร่วมในการแลกเปลี่ยนเรียนรู้ทางวิชาชีพเพื่อพัฒนาการจัดการเรียนรู้ และการนำความรู้ความสามารถ ทักษะที่ได้จากการพัฒนาตนเองและวิชาชีพมาใช้ในการพัฒนาการจัดการเรียนรู้ การพัฒนาคุณภาพผู้เรียน และการพัฒนานวัตกรรมการจัดการเรียนรู้'
+  };
+  /** ข้อความตามแบบ PA1 ของครูแบงค์ (ปีงบ 2570) · {T} = ภาคเรียนเต็ม {S} = ภาคเรียนแบบย่อ */
+  var STD_PRESET = [
+    [
+      ['มีการจัดทำหลักสูตรสถานศึกษาให้สอดคล้องกับหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พุทธศักราช 2551 (ฉบับปรับปรุง 2560) เพื่อใช้ในการจัดการเรียนการสอน {T}', 'ผู้เรียนได้เรียนรู้ตามหลักสูตรสถานศึกษาตามนโยบายของกระทรวงศึกษาธิการ', 'ร้อยละ 80 ของผู้เรียนได้เรียนตามหลักสูตรสถานศึกษา', ['1.1']],
+      ['มีการจัดทำตารางวิเคราะห์มาตรฐานการเรียนรู้และตัวชี้วัด ให้สอดคล้องกับหลักสูตรสถานศึกษาเพื่อนำไปใช้ในการจัดการเรียนการสอน {T}', 'ผู้เรียนได้เรียนรู้ตามมาตรฐานการเรียนรู้และตัวชี้วัด ตรงตามสมรรถนะในหลักสูตรแต่ละชั้นปี', 'ร้อยละ 80 ของผู้เรียนได้เรียนรู้ตามมาตรฐานการเรียนรู้และตัวชี้วัด ตรงตามหลักสูตรสถานศึกษา', ['1.1', '1.2']],
+      ['จัดทำคำอธิบายรายวิชาในหลักสูตรสถานศึกษา เพื่อนำไปใช้ในการจัดการเรียนการสอน {T}', 'ผู้เรียนได้เรียนรู้ตามคำอธิบายรายวิชา ในหลักสูตรสถานศึกษาในแต่ละชั้นปี', 'ร้อยละ 80 ของผู้เรียนได้เรียนรู้ตามคำอธิบายรายวิชาตามหลักสูตรสถานศึกษาในแต่ละชั้นปี', ['1.1']]
+    ],
+    [
+      ['จัดทำข้อมูลสารสนเทศและระบบดูแลช่วยเหลือผู้เรียน โดยประยุกต์ใช้ Application Line ร่วมกับเทคโนโลยีการจัดการข้อมูล (เช่น Google Looker Studio, Canva หรือ AI ช่วยสรุปข้อมูล) เพื่อรายงานผลและประสานความร่วมมือกับผู้ปกครองในการแก้ปัญหาผู้เรียน {S}', 'ผู้เรียนได้รับการกำกับติดตามและช่วยเหลืออย่างทันท่วงที จากแบบรายงานข้อมูลกรณีศึกษารายบุคคลผ่าน Application Line และระบบสารสนเทศที่ทันสมัย', 'ร้อยละ 80 ของผู้เรียน ได้รับการกำกับติดตามและดูแลช่วยเหลือผ่านระบบสารสนเทศ Application Line', ['2.1', '2.2', '2.4']],
+      ['จัดทำข้อมูลสารสนเทศรายวิชา โดยใช้แพลตฟอร์มดิจิทัลหรือเครื่องมือ AI ช่วยวิเคราะห์ผู้เรียนรายบุคคล (เช่น วิเคราะห์จุดอ่อนจากคะแนนสอบ) เพื่อนำข้อมูลไปใช้ปรับปรุงการจัดการเรียนการสอน {S}', 'ผู้เรียนได้รับการพัฒนาการเรียนรู้และแก้ไขปัญหาอย่างตรงจุด ผ่านการวิเคราะห์ข้อมูลสารสนเทศรายบุคคลในรายวิชา', 'ร้อยละ 80 ของผู้เรียน มีข้อมูลสารสนเทศรายบุคคลและรายวิชาที่ถูกนำไปใช้ในการออกแบบการจัดการเรียนรู้ที่เหมาะสม', ['2.1']],
+      ['ร่วมปฏิบัติงานทางวิชาการ และงานอื่น ๆ ของสถานศึกษา โดยนำเทคโนโลยีดิจิทัลมาประยุกต์ใช้เพื่อลดขั้นตอนและเพิ่มประสิทธิภาพในการจัดการเรียนรู้ {S}', 'ผู้เรียนได้รับการยกระดับคุณภาพการเรียนรู้ จากการที่ครูนำเทคโนโลยีมาใช้พัฒนางานวิชาการของสถานศึกษา', 'ร้อยละ 100 ของกิจกรรมที่ได้รับมอบหมายตามภาระงานวิชาการของสถานศึกษา ดำเนินการสำเร็จตามเป้าหมายและส่งผลดีต่อผู้เรียน', ['2.3']]
+    ],
+    [
+      ['พัฒนาตนเองอย่างเป็นระบบและต่อเนื่อง โดยการศึกษาหาความรู้และเข้ารับการอบรม ทั้งรูปแบบปกติและออนไลน์ในหัวข้อที่เกี่ยวข้องกับ Active Learning, เทคนิคการสอนด้วยบอร์ดเกม (A-Math) และการประยุกต์ใช้เทคโนโลยี/AI เพื่อการศึกษา {T}', 'ผู้เรียนได้รับการพัฒนาทักษะทางคณิตศาสตร์และการคิดวิเคราะห์ จากการที่ครูนำความรู้และเทคโนโลยีสมัยใหม่มาประยุกต์ใช้ในการจัดการเรียนการสอน', 'ร้อยละ 80 ของผู้เรียน มีทักษะการคิดคำนวณและกระบวนการทางคณิตศาสตร์ผ่านเกณฑ์ที่สถานศึกษากำหนด', ['3.1']],
+      ['มีส่วนร่วมในกิจกรรมชุมชนแห่งการเรียนรู้ทางวิชาชีพ (PLC) กลุ่มสาระการเรียนรู้คณิตศาสตร์ เพื่อแลกเปลี่ยนเรียนรู้ปัญหาการคิดคำนวณของผู้เรียน และนำแนวทางมาพัฒนากระบวนการจัดการเรียนรู้ด้วยสื่อ A-Math {T}', 'ผู้เรียนได้รับการแก้ปัญหาด้านการคิดคำนวณ ผ่านกระบวนการและนวัตกรรมที่ได้จากการแลกเปลี่ยนเรียนรู้ทางวิชาชีพ (PLC) ของครู', 'ร้อยละ 80 ของผู้เรียนที่ประสบปัญหาด้านการคำนวณ ได้รับการแก้ไขและมีผลพัฒนาการทางวิชาการที่ดีขึ้น', ['3.2']],
+      ['นำความรู้ที่ได้รับจากการพัฒนาตนเองและวิชาชีพมาใช้ในการพัฒนานวัตกรรมการจัดการเรียนรู้ (เช่น การออกแบบกิจกรรมชุมนุม A-Math และการใช้ AI ช่วยสร้างสื่อ/ประเมินผล) เพื่อยกระดับผลสัมฤทธิ์ของผู้เรียน {T}', 'ผู้เรียนได้รับการพัฒนาคุณภาพด้านวิชาการ มีผลสัมฤทธิ์ทางการเรียนคณิตศาสตร์ที่สูงขึ้น และมีเจตคติที่ดีจากการเรียนรู้ผ่านนวัตกรรมที่ทันสมัย', 'ร้อยละ 80 ของผู้เรียน มีความพึงพอใจต่อรูปแบบการจัดการเรียนรู้ด้วยสื่อนวัตกรรม (A-Math) และเทคโนโลยี ในระดับ “มาก” ขึ้นไป', ['3.3']]
+    ]
+  ];
+  function stdOf(a) { var s = a && a.std; return s && s.length === 3 ? s : [[], [], []]; }
+  function hasStd(a) { return stdOf(a).some(function (x) { return x.length; }); }
+  function stdTerms(fy) { return { T: 'ภาคเรียนที่ 2 ปีการศึกษา ' + (fy - 1) + ' และ ภาคเรียนที่ 1 ปีการศึกษา ' + fy, S: 'ภาคเรียนที่ 2/' + (fy - 1) + ' และ 1/' + fy }; }
+  function stdPreset(fy) {
+    var t = stdTerms(fy);
+    return STD_PRESET.map(function (side) { return side.map(function (r) { return { t: r[0].replace('{T}', t.T).replace('{S}', t.S), out: r[1], kpi: r[2], ind: r[3].slice() }; }); });
+  }
+  /** สร้างร่างจากแฟ้ม PA: ตัวชี้วัดที่เขียนงานไว้แล้ว 1 ข้อ = งาน 1 ข้อ */
+  function stdFromPa(fy) {
+    var d = docsOf(fy), out = [[], [], []];
+    (d && d.pa && d.pa.ind || []).forEach(function (x) { if (x.task || x.out || x.kpi) out[indSide(x.code) - 1].push({ t: x.task, out: x.out, kpi: x.kpi, ind: [x.code] }); });
+    return out;
+  }
+  /** งานในข้อตกลงที่ผูกกับตัวชี้วัดนี้ */
+  function agreeLinks(fy, code) {
+    var d = docsOf(fy), a = d && d.agree; if (!a || a.hidden || a.locked) return [];
+    var sd = indSide(code), out = [];
+    (stdOf(a)[sd - 1] || []).forEach(function (r, i) { if ((r.ind || []).indexOf(code) > -1) out.push({ no: sd + '.' + (i + 1), t: r.t, out: r.out, kpi: r.kpi }); });
+    return out;
+  }
+  function cut(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+  function agLinkHtml(fy, code, full) {
+    var L = agreeLinks(fy, code); if (!L.length) return '';
+    return '<div class="ag-link"><span class="ag-link-h">' + ic('pen', 13) + ' ตามข้อตกลง PA1</span>' + L.map(function (r) {
+      return '<div><b>' + r.no + '</b> ' + esc(full ? r.t : cut(r.t, 150)) + (full && r.kpi ? '<div class="small muted">ตัวชี้วัด: ' + esc(r.kpi) + '</div>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+
+  /* ---------- ตารางในเอกสารข้อตกลง (หน้าเว็บ + พิมพ์) ---------- */
+  function agStdDoc(a, legacy) {
+    var head = '<h4 style="margin-top:18px">2. งานที่จะปฏิบัติตามมาตรฐานตำแหน่งครู</h4><p class="small muted">(ให้ระบุรายละเอียดของงานที่จะปฏิบัติในแต่ละด้านว่าจะดำเนินการอย่างไร โดยอาจระบุระยะเวลาที่ใช้ในการดำเนินการด้วยก็ได้)</p>';
+    if (!hasStd(a)) return head + '<div class="tbl-wrap"><table class="tbl doc-tbl part1"><thead><tr><th style="width:26%">ตัวชี้วัด</th><th>งาน (Tasks)</th><th>ผลลัพธ์ (Outcomes)</th><th>ตัวชี้วัด (Indicators)</th></tr></thead><tbody>' + legacy + '</tbody></table></div>';
+    var body = stdOf(a).map(function (rows, si) {
+      var sd = si + 1, side = '<td class="std-side"' + (rows.length > 1 ? ' rowspan="' + rows.length + '"' : '') + '><b>' + sd + '. ' + SIDES[sd] + '</b><span>ลักษณะงานที่เสนอให้ครอบคลุมถึง ' + SIDE_DESC[sd] + '</span></td>';
+      if (!rows.length) return '<tr>' + side + '<td class="muted">-</td><td class="muted">-</td><td class="muted">-</td></tr>';
+      return rows.map(function (r, i) {
+        var no = sd + '.' + (i + 1), links = (r.ind || []).length ? '<span class="std-ind no-print">' + (r.ind || []).map(function (c) { return '<span class="chip ind" title="' + esc(indName(c)) + '">' + c + '</span>'; }).join('') + '</span>' : '';
+        return '<tr>' + (i ? '' : side) + '<td><b>' + no + '</b> ' + esc(r.t) + links + '</td><td><b>' + no + '</b> ' + esc(r.out) + '</td><td><b>' + no + '</b> ' + esc(r.kpi) + '</td></tr>';
+      }).join('');
+    }).join('');
+    return head + '<div class="tbl-wrap"><table class="tbl doc-tbl std-tbl"><thead><tr><th>ลักษณะงานที่ปฏิบัติ<br>ตามมาตรฐานตำแหน่ง</th><th>งาน (Tasks)<br><span>ที่จะดำเนินการพัฒนาตามข้อตกลง ใน 1 รอบการประเมิน</span></th><th>ผลลัพธ์ (Outcomes)<br><span>ของงานตามข้อตกลงที่คาดหวังให้เกิดขึ้นกับผู้เรียน</span></th><th>ตัวชี้วัด (Indicators)<br><span>ที่จะเกิดขึ้นกับผู้เรียนที่แสดงให้เห็นถึงการเปลี่ยนแปลงไปในทางที่ดีขึ้นหรือมีการพัฒนามากขึ้นหรือผลสัมฤทธิ์สูงขึ้น</span></th></tr></thead><tbody>' + body + '</tbody></table></div>' +
+      '<p class="small muted no-print" style="margin-top:6px">' + ic('target', 13) + ' รหัสสีเขียวใต้งานแต่ละข้อ คือตัวชี้วัด PA ที่กรรมการใช้ประเมิน ซึ่งงานข้อนั้นรองรับ</p>';
+  }
+
+  /* ---------- หลังบ้าน: แก้ไขงานตามมาตรฐานตำแหน่ง ---------- */
+  function agStdCoverage(std) {
+    var have = {};
+    std.forEach(function (rows) { rows.forEach(function (r) { (r.ind || []).forEach(function (c) { have[c] = 1; }); }); });
+    return IND_BASE.map(function (x) { return { code: x.code, ok: !!have[x.code] }; });
+  }
+  function agStdEditor(a) {
+    var std = stdOf(a), cov = agStdCoverage(std), nOk = cov.filter(function (c) { return c.ok; }).length;
+    var sides = std.map(function (rows, si) {
+      var sd = si + 1, codes = IND_BASE.filter(function (x) { return indSide(x.code) === sd; });
+      var list = rows.map(function (r, i) {
+        var p = 'std.' + si + '.' + i;
+        return '<div class="std-row"><div class="std-no">' + sd + '.' + (i + 1) + '</div><div class="std-f">' +
+          '<div class="grid3"><div class="field"><label>งาน (Tasks)</label><textarea class="inp" rows="4" data-ag="' + p + '.t">' + esc(r.t) + '</textarea></div>' +
+          '<div class="field"><label>ผลลัพธ์ (Outcomes) ที่เกิดกับผู้เรียน</label><textarea class="inp" rows="4" data-ag="' + p + '.out">' + esc(r.out) + '</textarea></div>' +
+          '<div class="field"><label>ตัวชี้วัด (Indicators)</label><textarea class="inp" rows="4" data-ag="' + p + '.kpi">' + esc(r.kpi) + '</textarea></div></div>' +
+          '<div class="std-link"><span class="small"><b>ผูกกับตัวชี้วัด PA ที่จะประเมิน</b></span><div class="std-chks">' + codes.map(function (x) {
+            return '<label title="' + esc(x.name) + '"><input type="checkbox" data-agind="' + si + '.' + i + '" value="' + x.code + '"' + ((r.ind || []).indexOf(x.code) > -1 ? ' checked' : '') + '><span><b>' + x.code + '</b> ' + esc(cut(x.name, 34)) + '</span></label>';
+          }).join('') + '</div></div></div>' +
+          '<div class="std-act"><button type="button" class="btn icon sm" data-act="std-mv" data-k="' + si + '" data-i="' + i + '" data-d="-1"' + (i ? '' : ' disabled') + ' aria-label="เลื่อนขึ้น">' + ic('left', 14) + '</button><button type="button" class="btn icon sm danger" data-act="std-del" data-k="' + si + '" data-i="' + i + '" aria-label="ลบงานข้อ ' + sd + '.' + (i + 1) + '">' + ic('trash', 14) + '</button></div></div>';
+      }).join('');
+      return '<div class="std-sec"><div class="std-sec-h"><span class="no">' + sd + '</span><div><b>ด้านที่ ' + sd + ' ' + SIDES[sd] + '</b><div class="small muted">ลักษณะงานที่เสนอให้ครอบคลุมถึง ' + SIDE_DESC[sd] + '</div></div></div>' +
+        (list || '<div class="small muted" style="padding:6px 0">ยังไม่มีงานในด้านนี้</div>') +
+        '<button type="button" class="btn sm" data-act="std-add" data-k="' + si + '"' + (rows.length >= 12 ? ' disabled' : '') + '>' + ic('plus', 14) + ' เพิ่มงานข้อ ' + sd + '.' + (rows.length + 1) + '</button></div>';
+    }).join('');
+    return '<div class="card" style="margin-top:16px;display:flex;flex-direction:column;gap:12px"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><span class="eyebrow">ส่วนที่ 1 ข้อ 2</span><h3>งานที่จะปฏิบัติตามมาตรฐานตำแหน่งครู</h3><p class="small muted">งาน ผลลัพธ์ และตัวชี้วัดตามแบบ PA1 แยก 3 ด้าน · ติ๊กว่างานแต่ละข้อรองรับตัวชี้วัด PA ข้อใด แฟ้ม PA และหน้าประเมินของกรรมการจะแสดงงานตามข้อตกลงของตัวชี้วัดนั้นให้อัตโนมัติ</p></div>' +
+      '<div class="row" style="gap:6px"><button type="button" class="btn sm" data-act="std-preset">' + ic('file', 14) + ' ใส่ข้อความตามแบบ PA1 ของฉัน</button><button type="button" class="btn sm" data-act="std-frompa">' + ic('copy', 14) + ' สร้างร่างจากแฟ้ม PA</button></div></div>' +
+      '<div class="std-cov"><span class="small"><b>ตัวชี้วัด PA ที่มีงานในข้อตกลงรองรับ ' + nOk + ' / 15</b></span><div class="row" style="gap:4px">' + cov.map(function (c) { return '<span class="chip ' + (c.ok ? 'ind' : 'warn-chip') + '" title="' + esc(indName(c.code)) + (c.ok ? '' : ' · ยังไม่มีงานในข้อตกลงที่ผูกไว้') + '">' + (c.ok ? '' : '! ') + c.code + '</span>'; }).join('') + '</div></div>' +
+      sides + '</div>';
+  }
+  function stdSet(v) { var dr = agDraft(); dr.data.std = v; dr.dirty = true; render(); }
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-act]') : null; if (!el || !S.admin) return;
+    var act = el.getAttribute('data-act'); if (act.indexOf('std-') !== 0) return;
+    var k = el.getAttribute('data-k'), i = +el.getAttribute('data-i');
+    if (act === 'std-pull') { stdPull(k); return; }
+    var dr = agDraft(), std = dr.data.std = stdOf(dr.data);
+    if (act === 'std-add') { std[+k].push({ t: '', out: '', kpi: '', ind: [] }); dr.dirty = true; render(); }
+    else if (act === 'std-del') { std[+k].splice(i, 1); dr.dirty = true; render(); }
+    else if (act === 'std-mv') { var r = std[+k], j = i + (+el.getAttribute('data-d')); if (j >= 0 && j < r.length) { var t = r[i]; r[i] = r[j]; r[j] = t; dr.dirty = true; render(); } }
+    else if (act === 'std-preset' || act === 'std-frompa') {
+      var v = act === 'std-preset' ? stdPreset(S.fy) : stdFromPa(S.fy);
+      if (act === 'std-frompa' && !hasStd({ std: v })) { toast('แฟ้ม PA ปีนี้ยังไม่มีข้อความ'); return; }
+      if (hasStd(dr.data)) confirmBox('แทนที่งานตามมาตรฐานตำแหน่งที่มีอยู่ทั้งหมดด้วย' + (act === 'std-preset' ? 'ข้อความตามแบบ PA1 ของฉัน' : 'ร่างจากแฟ้ม PA') + '?', 'แทนที่', function () { closeModal(); stdSet(v); });
+      else stdSet(v);
+    }
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target; if (!t || !t.getAttribute || !t.getAttribute('data-agind') || !S.agDraft) return;
+    var p = t.getAttribute('data-agind').split('.'), std = S.agDraft.data.std = stdOf(S.agDraft.data), r = std[+p[0]][+p[1]]; if (!r) return;
+    r.ind = (r.ind || []).filter(function (c) { return c !== t.value; }); if (t.checked) r.ind.push(t.value);
+    r.ind.sort(); markDocDirty(S.agDraft, 'ag');
+  });
+
+  /* ---------- แฟ้ม PA: ดึงข้อความจากข้อตกลงที่ผูกไว้ ---------- */
+  function stdPullBox(code) {
+    var L = agreeLinks(S.fy, code);
+    if (!L.length) return '<div class="note small">' + ic('pen', 14) + ' ยังไม่มีงานในข้อตกลง PA1 ที่ผูกกับตัวชี้วัดนี้ · <a href="#admin-agreement">ไปผูกในข้อตกลง</a></div>';
+    return '<div class="ag-link">' + '<div class="row" style="justify-content:space-between"><span class="ag-link-h">' + ic('pen', 13) + ' งานตามข้อตกลง PA1 ที่ผูกไว้ (' + L.length + ')</span><button type="button" class="btn sm" data-act="std-pull" data-k="' + code + '">' + ic('copy', 14) + ' ใช้ข้อความจากข้อตกลง</button></div>' +
+      L.map(function (r) { return '<div><b>' + r.no + '</b> ' + esc(cut(r.t, 200)) + '</div>'; }).join('') + '</div>';
+  }
+  function stdPull(code) {
+    var L = agreeLinks(S.fy, code); if (!L.length) return;
+    function join(f) { return L.map(function (r) { return (L.length > 1 ? r.no + ' ' : '') + r[f]; }).filter(function (s) { return String(s).trim(); }).join('\n'); }
+    var m = { 'pe-task': join('t'), 'pe-out': join('out'), 'pe-kpi': join('kpi') };
+    Object.keys(m).forEach(function (id) { var e2 = $(id); if (e2) { e2.value = m[id]; e2.dispatchEvent(new Event('input', { bubbles: true })); } });
+    toast('ใส่ข้อความจากข้อตกลงแล้ว ตรวจและปรับให้เป็นผลที่ทำจริงก่อนบันทึก');
+  }
+  function agPill(code) {
+    var d = docsOf(S.fy); if (!d || !d.agree || !hasStd(d.agree)) return '';
+    var L = agreeLinks(S.fy, code);
+    return L.length ? '<span class="pill" title="งานในข้อตกลง PA1 ที่รองรับตัวชี้วัดนี้">ข้อตกลง ' + L.map(function (r) { return r.no; }).join(', ') + '</span>' : '<span class="pill warn" title="ยังไม่มีงานในข้อตกลง PA1 ที่ผูกกับตัวชี้วัดนี้">ไม่มีในข้อตกลง</span>';
+  }
 
   /* =====================================================================
      เส้นทางหน้าและการวาดหน้า
