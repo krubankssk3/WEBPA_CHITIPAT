@@ -1,14 +1,14 @@
-/* แฟ้มผลงานและการประเมินครู — app7-main.js (ส่วนที่ 7/7) · build 9989e7e3 · ES5
+/* แฟ้มผลงานและการประเมินครู — app7-main.js (ส่วนที่ 7/7) · build 21fc8cb9 · ES5
    ต้องโหลดตามลำดับ app1 → app7 และอัปโหลดทุกไฟล์พร้อมกันเสมอ */
 'use strict';
-if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '9989e7e3') (window.APP_PART_BAD = window.APP_PART_BAD || []).push('app7-main.js'); else APP_PARTS.push('main');
+if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '21fc8cb9') (window.APP_PART_BAD = window.APP_PART_BAD || []).push('app7-main.js'); else APP_PARTS.push('main');
 
 function appPartsOk() {
   var files = ["app1-core.js","app2-pages.js","app3-admin.js","app4-committee.js","app5-report.js","app6-extra.js","app7-main.js"], need = ["core","pages","admin","committee","report","extra","main"], bad = (window.APP_PART_BAD || []).slice();
-  if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '9989e7e3') bad.push(files[0]);
+  if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '21fc8cb9') bad.push(files[0]);
   need.forEach(function (n, i) { if (typeof APP_PARTS === 'undefined' || APP_PARTS.indexOf(n) < 0) { if (bad.indexOf(files[i]) < 0 && n !== 'main') bad.push(files[i]); } });
   if (!bad.length) return true;
-  var el = document.getElementById('app'); if (el) el.innerHTML = '<div style="max-width:620px;margin:60px auto;padding:24px;border:1px solid #e5c07b;border-radius:14px;background:#fff8e6;font:16px/1.7 sans-serif;color:#5a4300"><b>ไฟล์ระบบไม่ครบหรือคนละรุ่นกัน</b><br>ไฟล์ที่ต้องอัปโหลดใหม่ให้ตรงรุ่น 9989e7e3: ' + bad.join(', ') + '<br><small>อัปโหลดไฟล์ app1–app7 และ index.html ชุดเดียวกันทั้งหมด แล้วกด Ctrl+F5</small></div>';
+  var el = document.getElementById('app'); if (el) el.innerHTML = '<div style="max-width:620px;margin:60px auto;padding:24px;border:1px solid #e5c07b;border-radius:14px;background:#fff8e6;font:16px/1.7 sans-serif;color:#5a4300"><b>ไฟล์ระบบไม่ครบหรือคนละรุ่นกัน</b><br>ไฟล์ที่ต้องอัปโหลดใหม่ให้ตรงรุ่น 21fc8cb9: ' + bad.join(', ') + '<br><small>อัปโหลดไฟล์ app1–app7 และ index.html ชุดเดียวกันทั้งหมด แล้วกด Ctrl+F5</small></div>';
   return false;
 }
 if (!appPartsOk()) throw new Error('ไฟล์ระบบไม่ครบหรือคนละรุ่น');
@@ -302,6 +302,213 @@ if (!appPartsOk()) throw new Error('ไฟล์ระบบไม่ครบ�
     var L = agreeLinks(S.fy, code);
     return L.length ? '<span class="pill" title="งานในข้อตกลง PA1 ที่รองรับตัวชี้วัดนี้">ข้อตกลง ' + L.map(function (r) { return r.no; }).join(', ') + '</span>' : '<span class="pill warn" title="ยังไม่มีงานในข้อตกลง PA1 ที่ผูกกับตัวชี้วัดนี้">ไม่มีในข้อตกลง</span>';
   }
+
+
+  /* =====================================================================
+     ID Plan · แผนพัฒนาตนเองรายบุคคล (บทที่ 2–3 ตามแบบที่ใช้กันในโรงเรียน)
+     บทที่ 2 แผนการพัฒนาตนเอง: ข้อมูลส่วนบุคคล · ข้อมูลการปฏิบัติหน้าที่ · ผลงาน · การวิเคราะห์ตนเอง
+     บทที่ 3 การดำเนินงานตามแผน: ตารางรายละเอียดการพัฒนา · ประโยชน์ที่คาดว่าจะได้รับ · ลงนาม · บันทึกการพัฒนา
+     ===================================================================== */
+  var IDP_RES = [['learn', 'ผลที่เกิดจากการจัดการเรียนรู้'], ['acad', 'ผลที่เกิดจากการพัฒนาวิชาการ'], ['student', 'ผลที่เกิดกับผู้เรียน'], ['school', 'ผลที่เกิดกับสถานศึกษา'], ['community', 'ผลที่เกิดกับชุมชน']];
+  var IDP_BEN = [['student', 'ด้านนักเรียน'], ['teacher', 'ด้านครูผู้สอน'], ['school', 'ด้านสถานศึกษา'], ['network', 'ด้านชุมชนวิชาชีพ']];
+  var IDP_PRESET = {
+    'การมุ่งผลสัมฤทธิ์ในการปฏิบัติงาน': ['จัดกิจกรรมการเรียนรู้ที่เน้นผู้เรียนเป็นสำคัญ\nจัดกิจกรรมการเรียนรู้ที่ให้ผู้เรียนได้ปฏิบัติจริง\nใช้สื่อ นวัตกรรม เทคโนโลยี และแหล่งเรียนรู้ที่น่าสนใจ', 'ผู้เรียนสนใจ ตั้งใจ กระตือรือร้นที่จะเรียนรู้ มีผลสัมฤทธิ์ทางการเรียนที่ดีขึ้น และมีทักษะการปฏิบัติตามศักยภาพของแต่ละบุคคล'],
+    'การบริการที่ดี': ['ให้บริการทางวิชาการแก่ครูและบุคลากรทางการศึกษาทั้งในและนอกโรงเรียน\nเผยแพร่ผลงานและสื่อการสอนให้ผู้สนใจนำไปใช้', 'เพื่อนครูในโรงเรียนและต่างโรงเรียนนำความรู้และสื่อไปพัฒนาการเรียนการสอน'],
+    'การพัฒนาตนเอง': ['เข้ารับการอบรม สัมมนาที่หน่วยงานต้นสังกัดและหน่วยงานอื่นจัดขึ้น\nศึกษาดูงานโรงเรียนและบุคลากรต้นแบบ\nแลกเปลี่ยนเรียนรู้กับบุคลากรในโรงเรียน\nศึกษาเอกสาร ตำรา วารสาร และสืบค้นความรู้ทางอินเทอร์เน็ต', 'ตนเองได้รับการพัฒนาอย่างต่อเนื่อง และนำความรู้มาใช้ให้เกิดประโยชน์ต่อผู้เรียนและโรงเรียน'],
+    'การทำงานเป็นทีม': ['ร่วมกิจกรรมที่เน้นการทำงานเป็นทีม\nรับฟังความคิดเห็นของเพื่อนร่วมงาน เป็นทั้งผู้ให้และผู้รับที่ดี\nร่วมมือกับคณะครูในการดำเนินงานของโรงเรียน', 'เกิดความสามัคคีในหมู่คณะ งานต่าง ๆ บรรลุผลสำเร็จ และมีความสุขในการปฏิบัติงาน'],
+    'จริยธรรมและจรรยาบรรณในวิชาชีพครู': ['เข้ารับการอบรมพัฒนาด้านคุณธรรม จริยธรรม อย่างน้อยปีละ 1 ครั้ง\nดำรงชีวิตตามหลักปรัชญาของเศรษฐกิจพอเพียง\nรักและศรัทธาในวิชาชีพ มีวินัยในตนเอง', 'ตนเองมีคุณธรรม จริยธรรม มีวินัย รับผิดชอบ และมีความก้าวหน้าในวิชาชีพ'],
+    'การบริหารหลักสูตรและการจัดการเรียนรู้': ['อบรม ศึกษาเอกสารเกี่ยวกับหลักสูตร การออกแบบการเรียนรู้ การเขียนแผนการจัดการเรียนรู้ และการวัดผลประเมินผล\nอบรมการผลิตและใช้สื่อเทคโนโลยีดิจิทัลเพื่อการเรียนรู้', 'ตนเองจัดกิจกรรมการเรียนรู้ได้มีคุณภาพ ทั้งการเขียนแผน การวัดผลประเมินผล และการใช้สื่อเทคโนโลยี ส่งผลดีต่อผู้เรียนสูงสุด'],
+    'การพัฒนาผู้เรียน': ['จัดกิจกรรมส่งเสริมคุณธรรม จริยธรรม ผ่านการอบรมหน้าเสาธงและกิจกรรมโฮมรูม\nส่งเสริมผู้เรียนตามความถนัดและความสามารถแต่ละบุคคล', 'ผู้เรียนมีคุณธรรม จริยธรรม คุณลักษณะที่พึงประสงค์ และมีทักษะชีวิต'],
+    'การบริหารจัดการชั้นเรียน': ['จัดบรรยากาศในชั้นเรียนให้เอื้อต่อการเรียนรู้\nจัดป้ายนิเทศและข้อมูลข่าวสารสำหรับการเรียนรู้\nจัดทำเอกสารงานธุรการชั้นเรียนให้เป็นปัจจุบัน\nดูแลช่วยเหลือผู้เรียนและนำข้อมูลไปใช้พัฒนาผู้เรียน', 'ห้องเรียนมีบรรยากาศที่เอื้อต่อการเรียนรู้ ผู้เรียนมีความสุข และครูมีข้อมูลผู้เรียนที่เป็นปัจจุบัน'],
+    'การวิเคราะห์ สังเคราะห์ และการวิจัยเพื่อพัฒนาผู้เรียน': ['อบรมการวิจัยในชั้นเรียนและการพัฒนาสื่อการเรียนรู้\nศึกษาเอกสารและผลงานทางวิชาการตัวอย่าง\nทำวิจัยในชั้นเรียนเพื่อแก้ปัญหาและพัฒนาผู้เรียน', 'ครูทำวิจัยในชั้นเรียนได้อย่างต่อเนื่อง และผู้เรียนได้รับการแก้ปัญหาอย่างถูกวิธี'],
+    'ภาวะผู้นำครู': ['เป็นแกนนำหรือร่วมกิจกรรมชุมชนแห่งการเรียนรู้ทางวิชาชีพ (PLC)\nริเริ่มและแบ่งปันนวัตกรรมการจัดการเรียนรู้ให้เพื่อนครู', 'เกิดการแลกเปลี่ยนเรียนรู้และพัฒนาการจัดการเรียนรู้ร่วมกันในโรงเรียน'],
+    'การสร้างความสัมพันธ์และความร่วมมือกับชุมชนเพื่อการจัดการเรียนรู้': ['ประชุมผู้ปกครองและกรรมการสถานศึกษาเพื่อชี้แจงแนวทางการจัดการเรียนรู้\nขอความร่วมมือจากชุมชนในการจัดกิจกรรม\nร่วมกิจกรรมและประเพณีของชุมชน', 'ชุมชนให้ความร่วมมือและมีความพึงพอใจต่อกิจกรรมของผู้เรียนและสถานศึกษา']
+  };
+  function compGroup(c) { return COMPS[0][1].indexOf(c) > -1 ? 0 : (COMPS[1][1].indexOf(c) > -1 ? 1 : 2); }
+  function linesOf(s) { return String(s || '').split(/\n+/).map(function (x) { return x.replace(/^\s*(?:[-•*]|\d+[.)])\s*/, '').trim(); }).filter(String); }
+  function lineList(s, ordered, empty) {
+    var L = linesOf(s); if (!L.length) return '<p class="muted">' + (empty || '-') + '</p>';
+    var tag = ordered ? 'ol' : 'ul';
+    return '<' + tag + ' class="idp-list">' + L.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</' + tag + '>';
+  }
+  function idpNorm(d) {
+    d = d || {}; ['teach', 'acts', 'duties', 'goals'].forEach(function (k) { if (!d[k]) d[k] = []; });
+    d.results = d.results || {}; d.benefits = d.benefits || {}; d.scores = d.scores || [[], []];
+    d.goals.forEach(function (g) { g.ind = g.ind || []; g.of = g.of || 1; g.done = g.done || 0; });
+    return d;
+  }
+  function idpTeachHrs(d) { return (d.teach || []).reduce(function (t, x) { return t + (+x.hrs || 0) * Math.max(1, +x.rooms || 1); }, 0); }
+  function idpActHrs(d) { return (d.acts || []).reduce(function (t, x) { return t + (+x.hrs || 0); }, 0); }
+  function idpTrains(fy) { return C().awards.filter(function (a) { return shown(a) && (a.type === 'training' || a.hours) && inFy(a.date, fy); }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }); }
+
+  /* ---------- เอกสาร (หน้าเว็บ + พิมพ์) ---------- */
+  function idpDoc(d, dd) {
+    d = idpNorm(d);
+    var s = st(), ag = dd.agree && dd.agree.teach ? dd.agree : null, rank = ag && ag.rank ? ' วิทยฐานะ' + ag.rank : '';
+    var kv = [['ชื่อ – สกุล', esc(s.name)], ['ตำแหน่ง', esc(s.position) + esc(rank)], ['กลุ่มสาระการเรียนรู้', blank(s.subject)], ['สถานที่ทำงาน', esc(s.school)], ['สังกัด', esc(s.area)]]
+      .concat((s.profileFields || []).filter(function (f) { return f[0] && !/ชื่อ|ตำแหน่ง|โรงเรียน|สังกัด|กลุ่มสาระ/.test(f[0]); }).map(function (f) { return [esc(f[0]), blank(f[1])]; }));
+    var edu = D.education.map(function (e) { return '<li>' + esc([e.level, e.degree].filter(Boolean).join(' ')) + (e.inst ? ' · ' + esc(e.inst) : '') + (e.year ? ' (' + esc(e.year) + ')' : '') + '</li>'; }).join('');
+    var car = D.career.map(function (c) { return '<li><b>' + esc(c.period) + '</b> ' + esc(c.role) + (c.place ? '<br><span class="small">' + esc(c.place) + '</span>' : '') + '</li>'; }).join('');
+    var th = idpTeachHrs(d), ah = idpActHrs(d);
+    var teach = '<table class="tbl doc-tbl idp-tbl"><thead><tr><th style="width:42px">ที่</th><th>รหัสวิชา</th><th>ชื่อวิชา</th><th>ชั้น</th><th class="r">จำนวนห้อง</th><th class="r">ชม./สัปดาห์</th></tr></thead><tbody>' +
+      (d.teach.length ? d.teach.map(function (x, i) { return '<tr><td class="num">' + (i + 1) + '</td><td>' + esc(x.code) + '</td><td>' + esc(x.name) + '</td><td>' + esc(x.cls) + '</td><td class="r num">' + (x.rooms || '') + '</td><td class="r num">' + x.hrs + '</td></tr>'; }).join('') : '<tr><td colspan="6" class="muted">-</td></tr>') +
+      '<tr class="sum"><td colspan="5">รวม</td><td class="r num">' + th + '</td></tr></tbody></table>';
+    var acts = d.acts.length ? '<p><b>กิจกรรมพัฒนาผู้เรียนที่ปฏิบัติ</b></p><table class="tbl doc-tbl idp-tbl"><thead><tr><th style="width:42px">ที่</th><th>กิจกรรมพัฒนาผู้เรียน และชุมนุม</th><th>ชั้น / ห้อง</th><th class="r">ชม./สัปดาห์</th></tr></thead><tbody>' +
+      d.acts.map(function (x, i) { return '<tr><td class="num">' + (i + 1) + '</td><td>' + esc(x.name) + '</td><td>' + esc(x.cls) + '</td><td class="r num">' + x.hrs + '</td></tr>'; }).join('') + '<tr class="sum"><td colspan="3">รวม</td><td class="r num">' + ah + '</td></tr></tbody></table>' : '';
+    var duties = d.duties.length ? '<ol class="idp-duties">' + d.duties.map(function (x) { return '<li><b>' + esc(x.t) + '</b>' + (linesOf(x.d).length ? lineList(x.d) : '') + '</li>'; }).join('') + '</ol>' : '<p class="muted">-</p>';
+    var res = IDP_RES.map(function (r) { return '<h5>' + r[1] + '</h5><p class="idp-p">' + txt(d.results[r[0]], '-') + '</p>'; }).join('');
+    var anyScore = d.scores.some(function (g) { return g.some(function (v) { return v > 0; }); });
+    var scoreTbl = anyScore ? '<p style="margin-top:10px"><b>ผลการประเมินตนเองตามสมรรถนะ</b> <span class="small muted">(ระดับ 1–5 · 5 = ปฏิบัติได้ดีเยี่ยม)</span></p><table class="tbl doc-tbl idp-tbl"><thead><tr><th>สมรรถนะ</th><th class="r" style="width:90px">ระดับ</th></tr></thead><tbody>' +
+      COMPS.map(function (gr, gi) { return '<tr class="side-row"><td colspan="2">' + gr[0] + '</td></tr>' + gr[1].map(function (n, i) { return '<tr><td>' + esc(n) + '</td><td class="r num">' + (d.scores[gi][i] || '-') + '</td></tr>'; }).join(''); }).join('') + '</tbody></table>' : '';
+    // บทที่ 3 ตาราง
+    var no = 0, groups = [[], [], []];
+    d.goals.forEach(function (g, i) { groups[compGroup(g.comp)].push({ g: g, i: i }); });
+    var plan = groups.map(function (list, gi) {
+      if (!list.length) return '';
+      return '<tr class="side-row"><td colspan="7">' + (['สมรรถนะหลัก', 'สมรรถนะประจำสายงาน', 'สมรรถนะ/เรื่องอื่น ๆ'][gi]) + '</td></tr>' + list.map(function (o) {
+        var g = o.g; no++;
+        return '<tr><td class="num">' + no + '.</td><td><b>' + esc(g.comp || '-') + '</b>' + (g.t ? '<div class="small">' + esc(g.t) + '</div>' : '') + (g.ind.length ? '<span class="std-ind no-print">' + g.ind.map(function (c) { return '<span class="chip ind" title="' + esc(indName(c)) + '">' + c + '</span>'; }).join('') + '</span>' : '') + '</td><td>' + lineList(g.how) + '</td>' +
+          '<td class="idp-when">' + esc(g.start || g.when || '-') + '</td><td class="idp-when">' + esc(g.end || (g.start ? '' : '-')) + '</td><td>' + esc(g.support || '-') + '</td><td>' + esc(g.target || '-') + '</td></tr>';
+      }).join('');
+    }).join('');
+    var bens = IDP_BEN.map(function (b, i) { return '<h5>' + (i + 1) + '. ' + b[1] + '</h5>' + lineList(d.benefits[b[0]]); }).join('') + (d.use ? '<h5>การนำผลการพัฒนาไปใช้</h5><p class="idp-p">' + esc(d.use) + '</p>' : '');
+    function sig(role, name, pos, date, cmt) {
+      return '<div>' + (cmt ? '<span class="small muted">' + cmt + '</span><div class="cmt-lines"></div>' : '') + '<div class="sig-line"></div><span class="small muted">' + role + '</span><b>(' + (name ? esc(name) : '..................................................') + ')</b><span class="small">' + esc(pos || '') + '</span><span class="small muted">' + (date ? 'วันที่ ' + fd(date) : 'วันที่ ........................') + '</span></div>';
+    }
+    var trains = idpTrains(dd.fy);
+    var rec = '<table class="tbl doc-tbl idp-tbl"><thead><tr><th style="width:42px">ที่</th><th style="width:110px">วัน/เดือน/ปี</th><th>เรื่อง</th><th>หน่วยงานที่จัด</th><th class="r" style="width:64px">ชม.</th><th style="width:96px">หลักฐาน</th></tr></thead><tbody>' +
+      (trains.length ? trains.map(function (a, i) { return '<tr><td class="num">' + (i + 1) + '</td><td class="num">' + fd(a.date) + '</td><td>' + esc(a.title) + '</td><td>' + esc(a.org || '-') + '</td><td class="r num">' + (a.hours || '-') + '</td><td>' + (a.imgUrl || a.fileUrl || a.locked ? ATYPE[a.type] || 'เกียรติบัตร' : '-') + '</td></tr>'; }).join('') : '<tr><td colspan="6" class="muted">ยังไม่มีการอบรมในปีงบนี้ (เพิ่มได้ที่ รางวัล/อบรม)</td></tr>') + '</tbody></table>';
+    return '<article class="card doc printable idp-doc"><header class="doc-h">' + seal('doc-seal') + '<div><span class="eyebrow">Individual Development Plan : ID Plan</span><h1>แผนพัฒนาตนเองรายบุคคล</h1><p>' + esc(d.label) + ' · ' + esc(s.name) + ' ตำแหน่ง ' + esc(s.position) + esc(rank) + '<br>' + esc(s.school) + ' ' + esc(s.area) + '</p></div>' + docPill(d.status) + '</header>' +
+      '<section><h2 class="idp-ch">บทที่ 2 แผนการพัฒนาตนเอง</h2>' +
+        '<h3>1. ข้อมูลส่วนบุคคล</h3><dl class="kvlist">' + kv.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('') + '</dl>' +
+        (edu ? '<h5>วุฒิการศึกษา</h5><ul class="idp-list">' + edu + '</ul>' : '') + (car ? '<h5>ข้อมูลการรับราชการ</h5><ul class="idp-list idp-car">' + car + '</ul>' : '') +
+        '<h3>2. ข้อมูลการปฏิบัติหน้าที่</h3><p><b>งานด้านการจัดการเรียนการสอน</b> ปฏิบัติหน้าที่สอน' + (s.subject ? 'กลุ่มสาระการเรียนรู้' + esc(s.subject) + ' ' : '') + 'รวมทั้งสิ้น <b>' + (th + ah) + '</b> ชั่วโมง/สัปดาห์ รายละเอียดดังนี้</p>' + teach + acts +
+        '<h4>งานที่ได้รับมอบหมาย</h4>' + duties +
+        '<h4>ผลงานที่เกิดจากการปฏิบัติหน้าที่ในตำแหน่งปัจจุบัน (ย้อนหลังไม่เกิน 2 ปี)</h4>' + res +
+        '<h4>ผลงานที่ภาคภูมิใจและผลสำเร็จในรอบปีที่ผ่านมา</h4>' + lineList(d.proud, true) +
+        '<h4>การวิเคราะห์ตนเอง</h4><h5>2.1 สมรรถนะที่โดดเด่น (Strengths)</h5>' + lineList(d.strengths, true) + '<h5>2.2 สมรรถนะที่ต้องการพัฒนา (Areas for Improvement)</h5>' + lineList(d.improve, true) + scoreTbl + '</section>' +
+      '<section class="idp-pb"><h2 class="idp-ch">บทที่ 3 การดำเนินงานตามแผนการพัฒนาตนเอง</h2><h3>3. รายละเอียดการพัฒนาตนเอง</h3>' +
+        '<div class="tbl-wrap"><table class="tbl doc-tbl idp-plan"><thead><tr><th rowspan="2" style="width:40px">ที่</th><th rowspan="2">สมรรถนะที่จะพัฒนา</th><th rowspan="2">วิธีการ / รูปแบบการพัฒนา</th><th colspan="2">ระยะเวลาในการพัฒนา</th><th rowspan="2">การขอรับการสนับสนุนจากหน่วยงาน</th><th rowspan="2">ประโยชน์ที่คาดว่าจะได้รับ</th></tr><tr><th>เริ่มต้น</th><th>สิ้นสุด</th></tr></thead><tbody>' +
+        (plan || '<tr><td colspan="7" class="muted">ยังไม่มีรายการ</td></tr>') + '</tbody></table></div>' +
+        '<h3>ประโยชน์ที่คาดว่าจะได้รับ</h3>' + bens + '</section>' +
+      '<section class="sign-row idp-sign">' + sig('ผู้จัดทำแผน', s.name, s.position + rank + ' ' + (s.school || ''), d.madeAt) +
+        (d.deputy ? sig('ผู้เห็นชอบแผน', d.deputy, d.deputyPos, '', 'ความคิดเห็นของรองผู้อำนวยการสถานศึกษา') : '') +
+        sig('ผู้อนุมัติแผน', d.director, d.directorPos || 'ผู้อำนวยการสถานศึกษา', '', 'ความคิดเห็นของผู้อำนวยการสถานศึกษา') + '</section>' +
+      '<section class="idp-pb"><h3>บันทึกการดำเนินการพัฒนาตามแผนพัฒนาตนเอง <span class="small muted">(ดำเนินการอบรมพัฒนามาแล้ว)</span></h3><div class="tbl-wrap">' + rec + '</div>' +
+        '<p class="small muted no-print">ดึงจากรายการ “รางวัล/อบรม” ประเภทการอบรม หรือที่ระบุชั่วโมงในปีงบประมาณ ' + dd.fy + '</p></section></article>';
+  }
+
+  /* ---------- หน้าสาธารณะ ---------- */
+  function pIdplan() {
+    var dd = docsOf(S.fy); if (!dd) return docsWait('idplan', 'ID Plan');
+    if (dd.idp.hidden || dd.idp.locked) return hiddenDoc('idplan', dd.idp, 'ID Plan ');
+    var d = idpNorm(dd.idp), hrs = fyHours(S.fy), hp = d.hoursTarget ? hrs / d.hoursTarget * 100 : 0, nDone = d.goals.filter(function (g) { return g.done >= g.of; }).length;
+    var prog2 = d.goals.length ? '<section class="sec no-print"><div class="card"><h3 style="margin-bottom:8px">ความคืบหน้าตามแผน</h3><div style="display:flex;flex-direction:column;gap:10px">' + d.goals.map(function (g) {
+      var p = Math.round(g.done / g.of * 100);
+      return '<div class="sc-show"><span class="small"><b>' + esc(g.comp) + '</b>' + (g.t ? ' · ' + esc(g.t) : '') + '</span><span class="row" style="gap:8px;flex-wrap:nowrap"><span style="flex:1;min-width:80px">' + prog(p, p >= 100 ? 'good' : '') + '</span><b class="num small">' + g.done + '/' + g.of + ' ' + esc(g.unit) + '</b></span></div>';
+    }).join('') + '</div></div></section>' : '';
+    return pub('pa', docStrip('idplan') +
+      '<div class="row no-print" style="justify-content:space-between;margin:16px 0 10px"><div><h1 style="font-size:24px">แผนพัฒนาตนเองรายบุคคล (ID Plan)</h1><p class="muted small">' + esc(d.label) + ' · ผูกกับข้อตกลงและแฟ้ม PA ปีงบประมาณ ' + S.fy + '</p></div><div class="row"><button class="btn" data-act="print">' + ic('print', 16) + ' พิมพ์ / บันทึก PDF</button>' + (S.admin ? '<a class="btn primary" href="#admin-idplan">' + ic('edit', 16) + ' แก้ไข</a>' : '') + '</div></div>' +
+      '<div class="grid4 no-print" style="margin-bottom:14px"><div class="kpi"><span class="l">ชั่วโมงพัฒนาตนเอง</span><span class="v">' + hrs + '<small class="muted" style="font-size:15px"> / ' + d.hoursTarget + ' ชม.</small></span>' + prog(hp, hp >= 100 ? 'good' : '') + '</div>' +
+        '<div class="kpi"><span class="l">สมรรถนะที่จะพัฒนา</span><span class="v">' + d.goals.length + ' รายการ</span><span class="small muted">สำเร็จตามเป้า ' + nDone + '</span></div><div class="kpi"><span class="l">การอบรมในปีงบนี้</span><span class="v">' + idpTrains(S.fy).length + ' รายการ</span></div><div class="kpi"><span class="l">สถานะแผน</span><span style="margin-top:6px">' + docPill(d.status) + '</span></div></div>' +
+      idpDoc(d, dd) + prog2);
+  }
+
+  /* ---------- หลังบ้าน ---------- */
+  function aIdplan() {
+    var dd = docsOf(S.fy); if (!dd) return docsWait('admin-idplan', 'ID Plan');
+    var dr = idpDraft(), d = dr.data, hrs = fyHours(S.fy), tab = S.idpTab || 'c2';
+    idpNorm(d);
+    function inp(path, v, ph2, cls, type) { return '<input class="inp ' + (cls || '') + '"' + (type ? ' type="' + type + '"' : '') + ' data-idp="' + path + '" value="' + esc(v == null ? '' : v) + '"' + (ph2 ? ' placeholder="' + esc(ph2) + '"' : '') + '>'; }
+    function ta(path, v, rows, ph2) { return '<textarea class="inp" rows="' + (rows || 3) + '" data-idp="' + path + '"' + (ph2 ? ' placeholder="' + esc(ph2) + '"' : '') + '>' + esc(v || '') + '</textarea>'; }
+    function del(k, i) { return '<button type="button" class="btn icon sm danger" data-act="idpx-del" data-k="' + k + '" data-i="' + i + '" aria-label="ลบแถว">' + ic('trash', 14) + '</button>'; }
+    function add(k, t) { return '<button type="button" class="btn sm" data-act="idpx-add" data-k="' + k + '">' + ic('plus', 14) + ' ' + t + '</button>'; }
+    var tabs = '<div class="tabs" role="tablist" style="margin-top:14px">' + [['c2', 'บทที่ 2 ข้อมูลและการวิเคราะห์ตนเอง'], ['c3', 'บทที่ 3 รายละเอียดการพัฒนา'], ['sign', 'ลงนามและสถานะ']].map(function (t) { return '<button role="tab" aria-selected="' + (tab === t[0]) + '" data-act="idpx-tab" data-k="' + t[0] + '" class="' + (tab === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>';
+    var body = '';
+    if (tab === 'c2') {
+      var s = st();
+      body = '<div class="card idp-ed"><h3>1. ข้อมูลส่วนบุคคล</h3><p class="small muted">ดึงจากหน้าปกและประวัติอัตโนมัติ: ' + esc(s.name) + ' · ' + esc(s.position) + ' · ' + esc(s.school) + ' · วุฒิการศึกษา ' + D.education.length + ' รายการ · ประวัติการทำงาน ' + D.career.length + ' รายการ</p><a class="btn sm" href="#admin-profile">' + ic('user', 14) + ' แก้ไขที่หน้าปกและประวัติ</a></div>' +
+        '<div class="card idp-ed"><div class="row" style="justify-content:space-between"><h3>2. ข้อมูลการปฏิบัติหน้าที่ · งานสอน</h3><button type="button" class="btn sm" data-act="idpx-teach-ag">' + ic('copy', 14) + ' ดึงรายวิชาจากข้อตกลง PA</button></div>' +
+          '<div class="idp-rows">' + d.teach.map(function (x, i) { var p = 'teach.' + i + '.'; return '<div class="idp-row r5">' + inp(p + 'code', x.code, 'รหัสวิชา') + inp(p + 'name', x.name, 'ชื่อวิชา') + inp(p + 'cls', x.cls, 'ชั้น') + inp(p + 'rooms', x.rooms, 'ห้อง', 'num', 'number') + inp(p + 'hrs', x.hrs, 'ชม./สัปดาห์', 'num', 'number') + del('teach', i) + '</div>'; }).join('') + '</div>' + add('teach', 'เพิ่มรายวิชา') +
+          '<span class="small muted">รวมชั่วโมงสอน ' + idpTeachHrs(d) + ' ชม./สัปดาห์ (ชม. × จำนวนห้อง)</span>' +
+          '<h4>กิจกรรมพัฒนาผู้เรียน และชุมนุม</h4><div class="idp-rows">' + d.acts.map(function (x, i) { var p = 'acts.' + i + '.'; return '<div class="idp-row r3">' + inp(p + 'name', x.name, 'กิจกรรม เช่น ลูกเสือ ชุมนุม แนะแนว') + inp(p + 'cls', x.cls, 'ชั้น/ห้อง') + inp(p + 'hrs', x.hrs, 'ชม.', 'num', 'number') + del('acts', i) + '</div>'; }).join('') + '</div>' + add('acts', 'เพิ่มกิจกรรม') + '</div>' +
+        '<div class="card idp-ed"><h3>งานที่ได้รับมอบหมาย</h3><div class="idp-rows">' + d.duties.map(function (x, i) { var p = 'duties.' + i + '.'; return '<div class="idp-duty"><div class="row" style="gap:6px;flex-wrap:nowrap"><b class="num">' + (i + 1) + '.</b>' + inp(p + 't', x.t, 'เช่น ครูประจำชั้น ป.4 · ครูเวรประจำวันพุธ') + del('duties', i) + '</div>' + ta(p + 'd', x.d, 3, 'หน้าที่ บรรทัดละ 1 ข้อ') + '</div>'; }).join('') + '</div>' + add('duties', 'เพิ่มงาน') + '</div>' +
+        '<div class="card idp-ed"><h3>ผลงานที่เกิดจากการปฏิบัติหน้าที่ในตำแหน่งปัจจุบัน (ย้อนหลังไม่เกิน 2 ปี)</h3>' + IDP_RES.map(function (r) { return '<div class="field"><label>' + r[1] + '</label>' + ta('results.' + r[0], d.results[r[0]], 3) + '</div>'; }).join('') +
+          '<div class="field"><label>ผลงานที่ภาคภูมิใจและผลสำเร็จในรอบปีที่ผ่านมา <span class="small muted">(บรรทัดละ 1 ข้อ)</span></label>' + ta('proud', d.proud, 4) + '<button type="button" class="btn sm" data-act="idpx-proud" style="align-self:flex-start">' + ic('award', 14) + ' เติมจากรางวัลในระบบ</button></div></div>' +
+        '<div class="card idp-ed"><h3>การวิเคราะห์ตนเอง</h3><div class="field"><label>2.1 สมรรถนะที่โดดเด่น (Strengths) <span class="small muted">(บรรทัดละ 1 ข้อ)</span></label>' + ta('strengths', d.strengths, 5) + '</div><div class="field"><label>2.2 สมรรถนะที่ต้องการพัฒนา (Areas for Improvement)</label>' + ta('improve', d.improve, 5) + '</div>' +
+          '<h4>ประเมินตนเองตามสมรรถนะ (1–5) <span class="small muted">ไม่บังคับ · แสดงในเอกสารเมื่อให้คะแนนแล้ว</span></h4>' + COMPS.map(function (gr, gi) {
+            return '<div><b class="small">' + gr[0] + '</b>' + gr[1].map(function (n, i) { return '<div class="sc-row"><span>' + esc(n) + '</span><div class="seg sm" role="group" aria-label="' + esc(n) + '">' + [1, 2, 3, 4, 5].map(function (v) { return '<button type="button" data-act="idp-score" data-k="' + gi + '.' + i + '" data-v="' + v + '" class="' + (d.scores[gi][i] === v ? 'on' : '') + '">' + v + '</button>'; }).join('') + '</div></div>'; }).join('') + '</div>';
+          }).join('') + '</div>';
+    } else if (tab === 'c3') {
+      var compOpts = '<datalist id="idp-comps">' + COMPS[0][1].concat(COMPS[1][1]).map(function (c) { return '<option value="' + esc(c) + '">'; }).join('') + '</datalist>';
+      var goals = d.goals.map(function (g, i) {
+        var p = 'goals.' + i + '.';
+        return '<div class="card idp-goal"><div class="row" style="justify-content:space-between"><span class="eyebrow">' + (i + 1) + '. ' + ['สมรรถนะหลัก', 'สมรรถนะประจำสายงาน', 'อื่น ๆ'][compGroup(g.comp)] + '</span><span class="row" style="gap:4px"><button type="button" class="btn icon sm std-up" data-act="idpx-mv" data-k="goals" data-i="' + i + '" data-d="-1"' + (i ? '' : ' disabled') + ' aria-label="เลื่อนขึ้น">' + ic('left', 14) + '</button>' + del('goals', i) + '</span></div>' +
+          '<div class="grid2"><div class="field"><label>สมรรถนะที่จะพัฒนา</label><input class="inp" list="idp-comps" data-idp="' + p + 'comp" value="' + esc(g.comp) + '"></div><div class="field"><label>เรื่อง/หัวข้อที่พัฒนา (ไม่บังคับ)</label>' + inp(p + 't', g.t) + '</div></div>' +
+          '<div class="field"><label>วิธีการ / รูปแบบการพัฒนา <span class="small muted">(บรรทัดละ 1 วิธี)</span></label>' + ta(p + 'how', g.how, 4) + '</div>' +
+          '<div class="grid3"><div class="field"><label>เริ่มต้น</label>' + inp(p + 'start', g.start || g.when, 'เช่น 16 พ.ค. 2569 / ตลอดปีการศึกษา') + '</div><div class="field"><label>สิ้นสุด</label>' + inp(p + 'end', g.end, 'เช่น 31 มี.ค. 2570') + '</div><div class="field"><label>การขอรับการสนับสนุนจากหน่วยงาน</label>' + inp(p + 'support', g.support, 'เช่น โรงเรียน / สพป.') + '</div></div>' +
+          '<div class="field"><label>ประโยชน์ที่คาดว่าจะได้รับ</label>' + ta(p + 'target', g.target, 2) + '</div>' +
+          '<div class="grid3"><div class="field"><label>ทำแล้ว</label>' + inp(p + 'done', g.done, '', 'num', 'number') + '</div><div class="field"><label>เป้าหมาย</label>' + inp(p + 'of', g.of, '', 'num', 'number') + '</div><div class="field"><label>หน่วย</label>' + inp(p + 'unit', g.unit) + '</div></div>' +
+          '<div class="field"><label>ผูกตัวชี้วัด PA</label><div class="row" style="gap:4px">' + IND_BASE.map(function (x) { var on = g.ind.indexOf(x.code) > -1; return '<button type="button" class="chip' + (on ? ' ind' : '') + '" style="cursor:pointer;border:0;font:inherit;font-size:12px" data-act="idp-ind" data-i="' + i + '" data-k="' + x.code + '" title="' + esc(x.name) + '" aria-pressed="' + on + '">' + x.code + '</button>'; }).join('') + '</div></div></div>';
+      }).join('');
+      body = compOpts + '<div class="card idp-ed"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h3>3. รายละเอียดการพัฒนาตนเอง</h3><p class="small muted">1 รายการ = 1 สมรรถนะที่จะพัฒนา · เอกสารจัดกลุ่มเป็นสมรรถนะหลัก / สมรรถนะประจำสายงาน ให้อัตโนมัติตามชื่อสมรรถนะ</p></div><button type="button" class="btn sm" data-act="idpx-preset">' + ic('file', 14) + ' ใส่ตัวอย่างครบ 11 สมรรถนะ</button></div></div>' +
+        '<div style="display:flex;flex-direction:column;gap:12px">' + (goals || '<div class="card empty">ยังไม่มีรายการ</div>') + add('goals', 'เพิ่มสมรรถนะที่จะพัฒนา') + '</div>' +
+        '<div class="card idp-ed"><h3>ประโยชน์ที่คาดว่าจะได้รับ <span class="small muted">(บรรทัดละ 1 ข้อ)</span></h3>' + IDP_BEN.map(function (b, i) { return '<div class="field"><label>' + (i + 1) + '. ' + b[1] + '</label>' + ta('benefits.' + b[0], d.benefits[b[0]], 3) + '</div>'; }).join('') +
+          '<div class="field"><label>การนำผลการพัฒนาไปใช้ (ไม่บังคับ)</label>' + ta('use', d.use, 2) + '</div></div>';
+    } else {
+      body = '<div class="card idp-ed"><div class="row" style="justify-content:space-between"><h3>ข้อมูลแผนและสถานะ</h3>' + docPill(d.status) + '</div>' +
+        '<div class="grid3"><div class="field"><label for="idp-label">ชื่อช่วงเวลาที่แสดง</label><input id="idp-label" class="inp" data-idp="label" value="' + esc(d.label) + '"><span class="hint">เช่น ปีการศึกษา 2569 · ระบบจัดเก็บตามปีงบ ' + S.fy + '</span></div><div class="field"><label for="idp-st">สถานะ</label>' + sel('idp-st', [['draft', 'ร่าง'], ['sent', 'เสนอผู้บริหารแล้ว'], ['approved', 'ผู้บริหารเห็นชอบ']], d.status) + '</div>' +
+        '<div class="field"><label for="idp-hrs">เป้าหมายชั่วโมงพัฒนาตนเอง</label><input id="idp-hrs" class="inp num" type="number" min="0" data-idp="hoursTarget" value="' + d.hoursTarget + '"><span class="hint">ตอนนี้นับได้ ' + hrs + ' ชม.</span></div></div>' +
+        '<div class="grid3"><div class="field"><label>วันที่จัดทำแผน</label>' + inp('madeAt', d.madeAt, '', '', 'date') + '</div><div class="field"><label>รองผู้อำนวยการ (ผู้เห็นชอบแผน · เว้นว่างได้)</label>' + inp('deputy', d.deputy, 'ชื่อ–สกุล') + '</div><div class="field"><label>ตำแหน่ง</label>' + inp('deputyPos', d.deputyPos, 'รองผู้อำนวยการโรงเรียน…') + '</div></div>' +
+        '<div class="grid2"><div class="field"><label>ผู้อำนวยการ (ผู้อนุมัติแผน)</label>' + inp('director', d.director, 'ชื่อ–สกุล') + '</div><div class="field"><label>ตำแหน่ง</label>' + inp('directorPos', d.directorPos) + '</div></div></div>' +
+        '<div class="card idp-ed"><h3>บันทึกการดำเนินการพัฒนาตามแผน</h3><p class="small muted">ดึงจากรางวัล/อบรมประเภทการอบรมในปีงบ ' + S.fy + ' อัตโนมัติ ตอนนี้มี ' + idpTrains(S.fy).length + ' รายการ</p><a class="btn sm" href="#admin-awards">' + ic('award', 14) + ' ไปที่รางวัล/อบรม</a></div>';
+    }
+    return adminShell('admin-idplan', 'ID Plan ปีงบประมาณ ' + S.fy, 'แผนพัฒนาตนเองรายบุคคล · บทที่ 2 แผนการพัฒนาตนเอง และบทที่ 3 การดำเนินงานตามแผน',
+      '<button class="btn" data-act="docs-copy" data-k="idp">' + ic('copy', 16) + ' คัดลอกจากปี ' + (S.fy - 1) + '</button><a class="btn" href="#idplan">' + ic('eye', 16) + ' ดูหน้าเอกสาร</a>',
+      docStrip('idplan') + tabs + '<div style="display:flex;flex-direction:column;gap:14px;margin-top:14px">' + body + '</div>' + docSaveBar(dr.dirty, 'idp'));
+  }
+  function idpRowNew(k) {
+    return { teach: { code: '', name: '', cls: '', rooms: 1, hrs: 1 }, acts: { name: '', cls: '', hrs: 1 }, duties: { t: '', d: '' },
+      goals: { t: '', comp: COMPS[1][1][0], how: '', when: '', start: '', end: '', support: 'โรงเรียน', target: '', done: 0, of: 1, unit: 'ครั้ง', ind: [] } }[k];
+  }
+  function idpPreset(fy) {
+    var g = fyRange(fy);
+    return COMPS[0][1].concat(COMPS[1][1]).map(function (c) { var p = IDP_PRESET[c] || ['', '']; return { t: '', comp: c, how: p[0], when: '', start: fd(g[0]), end: fd(g[1]), support: 'โรงเรียน', target: p[1], done: 0, of: 1, unit: 'ครั้ง', ind: [] }; });
+  }
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-act]') : null; if (!el || !S.admin) return;
+    var act = el.getAttribute('data-act'); if (act.indexOf('idpx-') !== 0) return;
+    var k = el.getAttribute('data-k'), i = +el.getAttribute('data-i'), dr = idpDraft(), d = dr.data;
+    function done() { dr.dirty = true; render(); }
+    if (act === 'idpx-tab') { S.idpTab = k; render(); window.scrollTo(0, 0); return; }
+    if (act === 'idpx-add') { (d[k] = d[k] || []).push(idpRowNew(k)); done(); return; }
+    if (act === 'idpx-del') { confirmBox('ลบแถวนี้?', 'ลบ', function () { closeModal(); d[k].splice(i, 1); done(); }, true); return; }
+    if (act === 'idpx-mv') { var r = d[k], j = i + (+el.getAttribute('data-d')); if (j >= 0 && j < r.length) { var t = r[i]; r[i] = r[j]; r[j] = t; done(); } return; }
+    if (act === 'idpx-preset') {
+      var go = function () { d.goals = idpPreset(S.fy); done(); toast('ใส่ตัวอย่าง 11 สมรรถนะแล้ว ปรับวิธีการให้ตรงกับตัวเองก่อนบันทึก'); };
+      if (d.goals.length) confirmBox('แทนที่รายการพัฒนาทั้งหมด ' + d.goals.length + ' รายการ ด้วยตัวอย่างครบ 11 สมรรถนะ?', 'แทนที่', function () { closeModal(); go(); }); else go();
+      return;
+    }
+    if (act === 'idpx-teach-ag') {
+      var ag = docsOf(S.fy).agree, seen = {}, rows = [];
+      (ag && ag.teach || []).forEach(function (tm) { tm.rows.forEach(function (r2) {
+        var nm = String(r2[0] || '').trim(); if (!nm || seen[nm]) return; seen[nm] = 1;
+        var m = nm.match(/(อ\.\d|[ปม]\.\s?\d(?:\/\d+)?)/), cls = m ? m[1].replace(/\s/, '') : '';
+        var code = (nm.match(/^([ก-ฮ]\s?\d{5})/) || [])[1] || '';
+        rows.push({ code: code, name: nm.replace(code, '').replace(m ? m[1] : '', '').replace(/\s+/g, ' ').trim() || nm, cls: cls, rooms: 1, hrs: +r2[1] || 0 });
+      }); });
+      if (!rows.length) { toast('ข้อตกลง PA ปีนี้ยังไม่มีรายวิชา'); return; }
+      var put = function () { d.teach = rows; done(); toast('ดึงรายวิชาจากข้อตกลงแล้ว ' + rows.length + ' รายการ'); };
+      if (d.teach.length) confirmBox('แทนที่ตารางงานสอนด้วยรายวิชาจากข้อตกลง PA (' + rows.length + ' รายการ)?', 'แทนที่', function () { closeModal(); put(); }); else put();
+      return;
+    }
+    if (act === 'idpx-proud') {
+      var g2 = fyRange(S.fy), from = (+g2[0].slice(0, 4) - 1) + g2[0].slice(4);
+      var aw = C().awards.filter(function (a) { return a.type === 'award' && a.date >= from && a.date <= g2[1]; }).sort(byDate).map(function (a) { return 'ได้รับ' + a.title + (a.level ? ' ระดับ' + a.level : '') + (a.org ? ' จาก' + a.org : '') + ' (' + fd(a.date) + ')'; });
+      if (!aw.length) { toast('ยังไม่มีรางวัลในช่วง 2 ปีงบล่าสุด'); return; }
+      d.proud = (d.proud ? d.proud.replace(/\s+$/, '') + '\n' : '') + aw.join('\n'); done(); toast('เติมรางวัล ' + aw.length + ' รายการ');
+    }
+  });
 
 
   /* =====================================================================
