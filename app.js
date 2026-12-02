@@ -139,7 +139,7 @@
   var CACHE_KEY = 'tp-public-v1', TOKEN_KEY = 'tp-token';
   var FOOTER = 'พัฒนาโดย นายชิติพัทธ์ นิลวรรณ ตำแหน่ง ครู โรงเรียนบ้านละลม สพป.ศรีสะเกษ เขต 3';
   var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var EMPTY_CONTENT = { works: [], albums: [], photos: [], videos: [], awards: [], systems: [] };
+  var EMPTY_CONTENT = { works: [], albums: [], photos: [], videos: [], awards: [], systems: [], books: [] };
   var D = { settings: null, education: [], career: [], years: [], content: clone(EMPTY_CONTENT), logs: [], version: '', admin: null };
   var S = {
     admin: false, token: '', authPending: false, fy: 0, pages: {}, pageInfo: {}, perKey: {}, awFilter: 'all', sysFilter: 'all', lb: null,
@@ -273,7 +273,7 @@
     logo: { mb: 2, px: 512, q: 90, gif: false, orig: false, t: 'โลโก้', u: 'โลโก้โรงเรียน โลโก้สถานศึกษา โลโก้ที่ทำงาน' },
     photo: { mb: 6, px: 2000, q: 86, gif: false, orig: false, t: 'ภาพกิจกรรม', u: 'อัลบั้มภาพกิจกรรม' },
     paphoto: { mb: 6, px: 1600, q: 86, gif: false, orig: false, t: 'ภาพประกอบตัวชี้วัด PA', u: 'ภาพในแฟ้ม PA รายตัวชี้วัด' },
-    content: { mb: 5, px: 2000, q: 86, gif: false, orig: false, t: 'รูปในคลังผลงาน', u: 'รูปผลงาน เกียรติบัตร ภาพหน้าจอระบบ ปกวิดีโอ' }
+    content: { mb: 5, px: 2000, q: 86, gif: false, orig: false, t: 'รูปในคลังผลงาน', u: 'รูปผลงาน เกียรติบัตร ภาพหน้าจอระบบ ปกวิดีโอ ปกเล่มเอกสาร' }
   };
   function upc(g) {
     var d = UPG_DEF[g], s = (D.admin && D.admin.upCfg && D.admin.upCfg[g]) || {}, o = {};
@@ -424,12 +424,12 @@
   /* =====================================================================
      หน้าสาธารณะ
      ===================================================================== */
-  var NAV = [['home', 'หน้าหลัก'], ['profile', 'ประวัติ'], ['pa', 'แฟ้ม PA'], ['works', 'คลังผลงาน'], ['gallery', 'ภาพกิจกรรม'], ['videos', 'วิดีโอ'], ['awards', 'รางวัล/อบรม'], ['systems', 'ระบบที่จัดทำ']];
+  var NAV = [['home', 'หน้าหลัก'], ['profile', 'ประวัติ'], ['pa', 'แฟ้ม PA'], ['books', 'แฟ้มเอกสาร'], ['works', 'คลังผลงาน'], ['gallery', 'ภาพกิจกรรม'], ['videos', 'วิดีโอ'], ['awards', 'รางวัล/อบรม'], ['systems', 'ระบบที่จัดทำ']];
   var GLYPHS = '<div class="cover-glyphs" aria-hidden="true"><span style="left:4%;top:6%">π</span><span style="left:52%;top:2%;font-size:160px">∑</span><span style="right:5%;top:22%">√x</span><span style="left:30%;top:30%;font-size:92px">a² + b² = c²</span><span style="right:24%;bottom:14%;font-size:84px">÷</span><span style="left:8%;bottom:40%;font-size:70px">%</span></div>';
 
   function siteHead(r) {
     var s = D.settings;
-    var nav = NAV.concat((D.events || []).length ? [['calendar', 'ปฏิทิน']] : []).concat(D.survey ? [['survey', 'ประเมินครู']] : []).map(function (it) { var on = r === it[0] || (it[0] === 'gallery' && r.indexOf('album-') === 0) || (it[0] === 'pa' && (r === 'agreement' || r === 'idplan')); return '<a href="#' + it[0] + '" class="' + (on ? 'on' : '') + '"' + (on ? ' aria-current="page"' : '') + '>' + it[1] + '</a>'; }).join('');
+    var nav = NAV.concat((D.events || []).length ? [['calendar', 'ปฏิทิน']] : []).concat(D.survey ? [['survey', 'ประเมินครู']] : []).map(function (it) { var on = r === it[0] || (it[0] === 'gallery' && r.indexOf('album-') === 0) || (it[0] === 'pa' && (r === 'agreement' || r === 'idplan')) || (it[0] === 'books' && r.indexOf('books-') === 0); return '<a href="#' + it[0] + '" class="' + (on ? 'on' : '') + '"' + (on ? ' aria-current="page"' : '') + '>' + it[1] + '</a>'; }).join('');
     var right = (S.com ? '' : fySelect('fy-sel')) + (S.com ? '<a class="btn primary login-ic" href="#committee" aria-label="หน้าให้คะแนน (กรรมการ)" title="หน้าให้คะแนน (กรรมการ)">' + ic('pen', 18) + '</a>' : '') + (S.com ? '' : S.admin ? '<a class="btn primary login-ic" href="#admin" aria-label="หลังบ้าน" title="หลังบ้าน">' + ic('grid', 18) + '</a>' : '<a class="btn login-ic" href="#login" aria-label="เข้าสู่ระบบ" title="เข้าสู่ระบบ">' + ic('lock', 18) + '</a>');
     return '<div class="info-strip"><div class="wrap">' + clock() + '<span>ปีงบประมาณปัจจุบัน <b class="js-fy"></b> · <span class="js-sem"></span></span><button class="strip-btn" data-act="a11y" aria-label="การแสดงผล ขนาดตัวอักษร และโหมดสี">' + ic('sun', 15) + ' การแสดงผล</button></div></div>' +
       '<header class="site-head"><div class="wrap"><a class="brand" href="#home" aria-label="แฟ้มผลงานครู หน้าหลัก">' + seal() + '<span class="brand-t"><b>แฟ้มผลงานครู</b><span>' + esc(s.school) + ' ' + esc(s.area) + '</span></span></a><nav class="nav" aria-label="เมนูหลัก">' + nav + '</nav>' + right + '</div></header>';
@@ -542,7 +542,7 @@
     return '<div class="admin"><nav class="aside" aria-label="เมนูหลังบ้าน"><a class="brand" href="#admin">' + seal() + '<span class="brand-t"><b>หลังบ้าน</b><span>แฟ้มผลงานและการประเมิน</span></span></a>' +
       '<div class="grp">ภาพรวม</div>' + L('admin', 'grid', 'แดชบอร์ด') +
       '<div class="grp">ข้อมูลครู</div>' + L('admin-profile', 'user', 'หน้าปกและประวัติ') +
-      '<div class="grp">แฟ้ม PA ปีงบ ' + S.fy + '</div>' + L('admin-agreement', 'pen', 'ข้อตกลง PA') + L('admin-pa', 'file', 'แฟ้ม PA') + L('admin-idplan', 'target', 'ID Plan') + L('admin-checklist', 'check', 'เช็กลิสต์ก่อนส่ง') + L('admin-committee', 'users', 'กรรมการและผลประเมิน') + L('admin-requests', 'chat', 'คำขอหลักฐาน', reqOpenN()) +
+      '<div class="grp">แฟ้ม PA ปีงบ ' + S.fy + '</div>' + L('admin-agreement', 'pen', 'ข้อตกลง PA') + L('admin-pa', 'file', 'แฟ้ม PA') + L('admin-idplan', 'target', 'ID Plan') + L('admin-books', 'book', 'เล่มเอกสาร PDF', (D.content.books || []).length) + L('admin-checklist', 'check', 'เช็กลิสต์ก่อนส่ง') + L('admin-committee', 'users', 'กรรมการและผลประเมิน') + L('admin-requests', 'chat', 'คำขอหลักฐาน', reqOpenN()) +
       '<div class="grp">การประเมินอื่น</div>' + L('admin-salary', 'coins', 'เลื่อนเงินเดือน') + L('admin-survey', 'chat', 'แบบประเมินความพึงพอใจ') +
       '<div class="grp">ผลงาน</div>' + L('admin-works', 'folder', 'คลังผลงาน', D.content.works.length) + L('admin-gallery', 'image', 'ภาพกิจกรรม', D.content.albums.length) + L('admin-videos', 'video', 'วิดีโอ', D.content.videos.length) + L('admin-awards', 'award', 'รางวัล/อบรม', D.content.awards.length) + L('admin-systems', 'code', 'ระบบที่จัดทำ', D.content.systems.length) +
       '<div class="grp">เครื่องมือ</div>' + L('admin-calendar', 'cal', 'ปฏิทิน') + L('admin-calc', 'calc', 'คำนวณผลก่อน–หลังเรียน') + L('admin-sync', 'refresh', 'เชื่อมข้อมูลจากระบบ') + L('admin-ai', 'spark', 'ผู้ช่วย AI เขียนรายงาน') + L('admin-stats', 'chart', 'สถิติและกราฟ') + L('admin-verify', 'shield', 'ตรวจสอบเอกสาร (QR)') + '<a href="#report">' + ic('print', 18) + ' รายงาน PDF</a><a href="#present">' + ic('slides', 18) + ' โหมดนำเสนอ</a>' +
@@ -1221,6 +1221,7 @@
     }
     var sys = c.systems.filter(shown), feat = sys.filter(function (x) { return x.featured; }).concat(sys.filter(function (x) { return !x.featured; }));
     if (sys.length) out += '<section class="sec"><div class="sec-h"><div><span class="eyebrow">นวัตกรรมที่ใช้ในโรงเรียน</span><h2>ระบบที่จัดทำ</h2></div><a href="#systems">ดูทั้งหมด ' + sys.length + ' ระบบ ' + ic('chev', 14) + '</a></div><div class="grid3">' + feat.slice(0, 3).map(sysCard).join('') + '</div></section>';
+    out += homeBooks();
     out += homeCoverage();
     var works = c.works.filter(shown).sort(function (a, b) { return (b.featured - a.featured) || byDate(a, b); }).slice(0, 4);
     if (works.length) out += '<section class="sec"><div class="sec-h"><h2>ผลงานล่าสุด</h2><a href="#works">ดูทั้งหมด ' + ic('chev', 14) + '</a></div><div class="grid4">' + works.map(workCard).join('') + '</div></section>';
@@ -1283,7 +1284,7 @@
     if (F.posOn && F.pos && F.posTouched) item.imgPos = { x: F.pos.x, y: F.pos.y, z: F.pos.z, fit: F.pos.fit };
     function send(upload, extraUploads) {
       busy(btn, true);
-      api('saveItem', { kind: kind, item: item, upload: upload, clear: F.clear }, { loader: upload ? 'กำลังอัปโหลดไฟล์และบันทึก' : 'กำลังบันทึก', timeout: 180000 }, function (err, res) {
+      api('saveItem', { kind: kind, item: item, upload: upload, clear: F.clear }, { loader: upload ? 'กำลังอัปโหลดไฟล์และบันทึก' : 'กำลังบันทึก', timeout: kind === 'books' ? 480000 : 180000 }, function (err, res) {
         busy(btn, false);
         if (err) { formErr(err); return; }
         D.content[kind] = res[kind];
@@ -1662,10 +1663,11 @@
     }
     function st2(x) { return x.locked || x.hidden ? '<span class="pill off">' + ic('lock', 12) + '</span>' : (x.status ? docPill(x.status) : ''); }
     var ad = S.admin ? 'admin-' : '';
-    return '<nav class="doc-strip" aria-label="เอกสารประจำปีงบประมาณ ' + S.fy + '"><div class="ds-h">' + ic('cal', 16) + ' เอกสารประจำปีงบประมาณ <b>' + S.fy + '</b><span class="small muted">' + fd(g[0]) + ' – ' + fd(g[1]) + ' · เปลี่ยนปีได้จากปุ่มปีงบด้านบน</span></div><div class="ds-row">' +
+    return '<nav class="doc-strip" aria-label="เอกสารประจำปีงบประมาณ ' + S.fy + '"><div class="ds-h">' + ic('cal', 16) + ' เอกสารประจำปีงบประมาณ <b>' + S.fy + '</b><span class="small muted">' + fd(g[0]) + ' – ' + fd(g[1]) + ' · เปลี่ยนปีได้จากปุ่มปีงบด้านบน</span></div><div class="ds-row' + (booksOfFy(S.fy).length || S.admin ? ' n4' : '') + '">' +
       step('agreement', 1, 'ข้อตกลง PA', 'จัดทำต้นปีงบ · ภาระงานและเป้าหมาย', st2(a), ad + 'agreement') +
       step('pa', 2, 'แฟ้ม PA', 'ผลการพัฒนางาน · ประเมินปีละ 1 ครั้ง', st2(p), ad + 'pa') +
-      step('idplan', 3, 'ID Plan', 'แผนพัฒนาตนเองรายบุคคล', st2(i), ad + 'idplan') + '</div></nav>';
+      step('idplan', 3, 'ID Plan', 'แผนพัฒนาตนเองรายบุคคล', st2(i), ad + 'idplan') +
+      (function () { var n = booksOfFy(S.fy).length; return n || S.admin ? step('books', 4, 'เล่ม PDF', n ? n + ' เล่ม · เปิดอ่าน/ดาวน์โหลด' : 'ยังไม่มีเล่ม · เพิ่มได้ที่หลังบ้าน', '', S.admin ? 'admin-books' : 'books-' + S.fy) : ''; })() + '</div></nav>';
   }
   function statusFlow(s) {
     var steps = [['draft', 'ร่าง'], ['sent', 'เสนอผู้บริหาร'], ['approved', 'ผู้บริหารเห็นชอบ']], idx = ['draft', 'sent', 'approved'].indexOf(s);
@@ -4332,7 +4334,8 @@
       works: [{ l: 'การ์ดผลงาน', w: 224, h: 140, c: 'r10' }],
       videos: [{ l: 'ภาพปกวิดีโอ', w: 240, h: 135, c: 'r10' }],
       awards: [{ l: 'ภาพเกียรติบัตร', w: 200, h: 150, c: 'r10' }],
-      systems: [{ l: 'ภาพหน้าจอระบบ', w: 240, h: 135, c: 'r10' }]
+      systems: [{ l: 'ภาพหน้าจอระบบ', w: 240, h: 135, c: 'r10' }],
+      books: [{ l: 'ปกเล่ม', w: 150, h: 212, c: 'r10' }, { l: 'ขนาดเล็ก', w: 64, h: 90, c: 'r10' }]
     }[k] || [{ l: 'จอคอมพิวเตอร์', w: 340, h: 110 }, { l: 'มือถือ', w: 120, h: 192 }];
   }
   function frBlur(k) { return k === 'cover' || k === 'slide'; }
@@ -4427,7 +4430,7 @@
   }
 
   /* ---------- ฟอร์มผลงาน/วิดีโอ/รางวัล/ระบบ: ตัวอย่างภาพในฟอร์ม + จุดโฟกัส ---------- */
-  var FORM_IMG = { 'works.file': 'works', 'videos.thumb': 'videos', 'awards.img': 'awards', 'systems.img': 'systems' };
+  var FORM_IMG = { 'works.file': 'works', 'videos.thumb': 'videos', 'awards.img': 'awards', 'systems.img': 'systems', 'books.cover': 'books' };
   function formImgEditor(key, cur) {
     var F = S.form; if (!F || !FORM_IMG[key]) return '';
     var field = key.split('.')[1], f = F.files[field], it = F.id ? find(D.content[F.kind], 'id', F.id) || {} : {}, src = '';
@@ -4560,16 +4563,160 @@
   });
 
   /* =====================================================================
+     เล่มเอกสาร PDF (แฟ้มประเมิน PA · PA1–PA3 · ID Plan ฯลฯ)
+     ===================================================================== */
+  var BTYPE = {
+    pa: { t: 'แฟ้มประเมิน PA (เล่มรวม)', s: 'แฟ้ม PA', h: 222 },
+    pa1: { t: 'ข้อตกลงในการพัฒนางาน (PA1)', s: 'PA1', h: 200 },
+    pa2: { t: 'แบบ PA2', s: 'PA2', h: 160 },
+    pa3: { t: 'แบบ PA3', s: 'PA3', h: 28 },
+    idp: { t: 'ID Plan แผนพัฒนาตนเอง', s: 'ID Plan', h: 280 },
+    salary: { t: 'แบบประเมินเลื่อนเงินเดือน', s: 'เลื่อนเงินเดือน', h: 45 },
+    report: { t: 'รายงานผลการปฏิบัติงาน', s: 'รายงาน', h: 350 },
+    other: { t: 'เอกสารอื่น ๆ', s: 'เอกสาร', h: 190 }
+  };
+  var BOOK_CORE = ['pa', 'pa1', 'pa2', 'pa3', 'idp'];
+  FILE_RULE['books.file'] = { max: 25, mimes: ['application/pdf'], label: 'ไฟล์ PDF ไม่เกิน 25 MB (ใหญ่กว่านี้ให้วางลิงก์ Google Drive แทน)' };
+  FILE_RULE['books.cover'] = { max: 5, mimes: ['image/jpeg', 'image/png', 'image/webp'], label: 'รูปปก JPG/PNG แนวตั้ง', img: [1400, 1400] };
+
+  function BOOKS() { return (D.content && D.content.books) || []; }
+  function driveIdOf(u) { u = String(u || ''); var m = u.match(/\/d\/([-\w]{4,})/) || u.match(/[?&]id=([-\w]{4,})/); if (m) return m[1]; m = u.match(/[-\w]{25,}/); return m ? m[0] : ''; }
+  function isDriveUrl(u) { return /^https:\/\/(drive|docs)\.google\.com\//.test(String(u || '')); }
+  /** รหัสไฟล์ PDF ใน Drive (ไฟล์ที่อัปโหลด หรือจากลิงก์ Drive ที่วางไว้) */
+  function bookFid(b) { return driveIdOf(b.fileUrl) || (isDriveUrl(b.link) && !/\/folders\//.test(b.link) ? driveIdOf(b.link) : ''); }
+  function bookUrl(b) { return b.fileUrl || b.link || ''; }
+  function bookSize(n) { return n ? (n > 1048576 ? fix(n / 1048576, 1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB') : ''; }
+  function bookOf(t) { return BTYPE[t] || BTYPE.other; }
+
+  /** ปกเล่ม: ภาพปกที่อัปโหลด › หน้าแรกของ PDF ใน Drive › ปกที่ระบบวาดให้ */
+  function bookCover(b, cls) {
+    var T = bookOf(b.type), s = st(), fid = canOpen(b) ? bookFid(b) : '';
+    var gen = '<div class="bk-gen" style="--h:' + T.h + '"><span class="bk-k">ปีงบประมาณ ' + (b.fy || '') + '</span><b class="bk-tt">' + esc(T.s) + '</b><span class="bk-nm">' + esc(b.title) + '</span><span class="bk-ft">' + esc(s.name || '') + '</span></div>';
+    var img = b.coverUrl ? frImg(b.coverUrl, b.imgPos, b.title) : (fid ? '<img class="bk-th" src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(fid) + '&amp;sz=w600" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '');
+    return '<div class="bk-cover ' + (cls || '') + '">' + gen + img + (b.locked ? '<span class="bk-lock" title="เปิดได้เฉพาะกรรมการ">' + ic('lock', 14) + '</span>' : '') + '</div>';
+  }
+  function bookCard(b) {
+    var T = bookOf(b.type);
+    return '<button class="bk-card" data-act="open-book" data-id="' + b.id + '">' + bookCover(b) +
+      '<span class="t">' + esc(b.title) + '</span><span class="m"><span class="chip ind">' + esc(T.s) + '</span><span class="chip">ปีงบ ' + b.fy + '</span>' + (b.pages ? '<span class="small muted">' + b.pages + ' หน้า</span>' : '') +
+      ((S.admin || S.com) && b.vis !== 'public' ? visChip(b.vis) : '') + '</span>' +
+      (b.locked ? '<span class="lockline">' + ic('lock', 13) + ' เปิดอ่านได้เฉพาะกรรมการ</span>' : '') + '</button>';
+  }
+  function openBook(id) {
+    var b = find(BOOKS(), 'id', id); if (!b) return;
+    var T = bookOf(b.type), can = canOpen(b), fid = can ? bookFid(b) : '', url = can ? bookUrl(b) : '';
+    var view = fid ? '<div class="bk-view"><iframe src="https://drive.google.com/file/d/' + encodeURIComponent(fid) + '/preview" title="' + esc(b.title) + '" allow="autoplay" loading="lazy"></iframe></div>' :
+      '<div class="bk-solo">' + bookCover(b, 'big') + '</div>';
+    var meta = '<div class="small muted bk-meta">' + ic('book', 14) + ' ' + esc(T.t) + ' · ปีงบประมาณ ' + b.fy + (b.pages ? ' · ' + b.pages + ' หน้า' : '') + (b.fileSize && can ? ' · ' + bookSize(b.fileSize) : '') + ' · ปรับปรุง ' + fd(b.date) + (S.admin ? ' ' + visChip(b.vis) : '') + '</div>';
+    openModal(esc(T.t), view + '<h2 style="margin-top:12px">' + esc(b.title) + '</h2>' + meta + (b.desc ? '<p style="white-space:pre-line">' + esc(b.desc) + '</p>' : '') +
+      (b.locked ? lockNote('เล่มเอกสาร') : (can && !url ? '<div class="note">ยังไม่ได้แนบไฟล์ของเล่มนี้</div>' : '')) +
+      (fid ? '<p class="small muted">หากตัวอย่างไม่แสดง ให้กด “เปิดในแท็บใหม่” (ไฟล์ใน Drive ต้องแชร์แบบ “ทุกคนที่มีลิงก์”)</p>' : ''),
+      (url ? '<a class="btn primary" href="' + esc(url) + '" target="_blank" rel="noopener">' + ic('link', 16) + ' เปิดในแท็บใหม่</a>' : '') +
+      (fid ? '<a class="btn" href="https://drive.google.com/uc?export=download&amp;id=' + encodeURIComponent(fid) + '" target="_blank" rel="noopener">' + ic('download', 16) + ' ดาวน์โหลด PDF</a>' : '') +
+      '<button class="btn" data-act="close-modal">ปิด</button>', true);
+    var m = document.querySelector('.modal'); if (m) m.classList.add('bk-modal');
+  }
+
+  /* ---------- หน้าสาธารณะ ---------- */
+  function pBooks() {
+    var all = BOOKS().filter(shown), fys = {}, types = {};
+    all.forEach(function (b) { fys[b.fy] = (fys[b.fy] || 0) + 1; types[b.type] = 1; });
+    var fyKeys = Object.keys(fys).map(Number).sort(function (a, b) { return b - a; });
+    var fy = +S.bkFy || 0; if (fy && !fys[fy]) fy = 0;
+    var tf = S.bkType && types[S.bkType] ? S.bkType : 'all';
+    var list = all.filter(function (b) { return (!fy || b.fy === fy) && (tf === 'all' || b.type === tf); });
+    var segFy = '<div class="seg" role="group" aria-label="เลือกปีงบประมาณ">' + [[0, 'ทุกปี ' + all.length]].concat(fyKeys.map(function (y) { return [y, 'ปีงบ ' + y]; })).map(function (t) { return '<button type="button" data-act="bk-fy" data-k="' + t[0] + '" class="' + (fy === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>';
+    var segT = Object.keys(types).length > 1 ? '<div class="seg" role="group" aria-label="เลือกประเภทเล่ม">' + [['all', 'ทุกประเภท']].concat(Object.keys(BTYPE).filter(function (k) { return types[k]; }).map(function (k) { return [k, BTYPE[k].s]; })).map(function (t) { return '<button type="button" data-act="bk-type" data-k="' + t[0] + '" class="' + (tf === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>' : '';
+    var groups = (fy ? [fy] : fyKeys).map(function (y) {
+      var g = list.filter(function (b) { return b.fy === y; });
+      return g.length ? '<section class="sec"><div class="sec-h"><h2>ปีงบประมาณ ' + y + '</h2><span class="small muted">' + g.length + ' เล่ม</span></div><div class="bk-grid">' + g.map(bookCard).join('') + '</div></section>' : '';
+    }).join('');
+    return pub('books', '<span class="eyebrow">แฟ้มเอกสาร</span><h1>เล่มแฟ้มประเมินและเอกสาร (PDF)</h1><p class="muted" style="max-width:760px">แฟ้มประเมิน PA แบบ PA1–PA3 ID Plan และเอกสารประกอบการประเมิน จัดเป็นเล่มให้เปิดอ่านได้ทันที กดที่ปกเพื่ออ่านหรือดาวน์โหลด</p>' +
+      (all.length ? '<div class="row bk-filt" style="gap:10px;margin-top:14px">' + segFy + segT + '</div>' + (groups || '<div class="card empty" style="margin-top:16px">ไม่มีเล่มตามที่เลือก</div>') :
+        '<div class="card empty" style="margin-top:16px">' + ic('book', 18) + ' ยังไม่มีเล่มเอกสาร</div>'));
+  }
+  /** ส่วนบนหน้าแรก: เล่มที่ปักหมุด หรือเล่มของปีงบที่ดูอยู่ */
+  function homeBooks() {
+    var all = BOOKS().filter(shown); if (!all.length) return '';
+    var pick = all.filter(function (b) { return b.featured; });
+    if (!pick.length) pick = all.filter(function (b) { return b.fy === S.fy; });
+    if (!pick.length) pick = all.filter(function (b) { return b.fy === all[0].fy; });
+    return '<section class="sec"><div class="sec-h"><div><span class="eyebrow">แฟ้มเอกสาร</span><h2>เล่มแฟ้มประเมิน (PDF)</h2></div><a href="#books">ดูทุกเล่ม ' + ic('chev', 14) + '</a></div><div class="bk-grid">' + pick.slice(0, 5).map(bookCard).join('') + '</div></section>';
+  }
+  function booksOfFy(fy) { return BOOKS().filter(function (b) { return b.fy === fy && shown(b); }); }
+
+  /* ---------- หลังบ้าน ---------- */
+  function aBooks() {
+    var all = BOOKS(), fyList = booksOfFy(S.fy);
+    var core = BOOK_CORE.map(function (k) {
+      var has = fyList.filter(function (b) { return b.type === k; })[0];
+      return has ? '<button class="bk-slot ok" data-act="c-edit" data-k="books" data-id="' + has.id + '">' + ic('check', 15) + ' <b>' + BTYPE[k].s + '</b><span class="small muted">มีแล้ว · แก้ไข</span></button>' :
+        '<button class="bk-slot" data-act="c-new" data-k="books" data-t="' + k + '">' + ic('plus', 15) + ' <b>' + BTYPE[k].s + '</b><span class="small muted">ยังไม่มี · เพิ่ม</span></button>';
+    }).join('');
+    var rows = all.map(function (b) {
+      var T = bookOf(b.type), url = bookUrl(b);
+      return '<tr><td style="width:74px">' + bookCover(b, 'mini') + '</td><td style="min-width:240px"><b>' + esc(b.title) + '</b><div class="small muted">' +
+        (b.fileUrl ? ic('file', 13) + ' ' + esc(b.fileName || 'ไฟล์ PDF') + (b.fileSize ? ' (' + bookSize(b.fileSize) + ')' : '') : (b.link ? ic('link', 13) + ' ลิงก์' + (isDriveUrl(b.link) ? ' Google Drive' : 'ภายนอก') : '<span style="color:var(--warn)">ยังไม่มีไฟล์</span>')) +
+        (url ? ' · <a href="' + esc(url) + '" target="_blank" rel="noopener">เปิด</a>' : '') + '</div></td>' +
+        '<td><span class="chip ind">' + esc(T.s) + '</span></td><td class="num">' + b.fy + '</td><td class="num">' + (b.pages || '–') + '</td><td>' + visChip(b.vis) + (b.featured ? ' <span class="chip gold" title="แสดงบนหน้าแรก">' + ic('home', 12) + '</span>' : '') + '</td>' + rowBtns('books', b.id) + '</tr>';
+    }).join('');
+    return adminShell('admin-books', 'เล่มเอกสาร PDF', 'แฟ้มประเมิน PA แบบ PA1–PA3 ID Plan และเอกสารอื่น ๆ ที่จัดทำเป็นเล่ม · แสดงที่หน้า “แฟ้มเอกสาร” ของหน้าสาธารณะ',
+      '<a class="btn" href="#books">' + ic('eye', 16) + ' ดูหน้าสาธารณะ</a><button class="btn primary" data-act="c-new" data-k="books">' + ic('plus', 16) + ' เพิ่มเล่ม</button>',
+      '<div class="card"><div class="sec-h"><h3>' + ic('book', 18) + ' เล่มหลักของปีงบประมาณ ' + S.fy + '</h3><span class="small muted">' + fyList.length + ' เล่มในปีนี้</span></div><div class="bk-slots">' + core + '</div>' +
+        '<p class="small muted" style="margin-top:10px">' + ic('print', 13) + ' ยังไม่มีไฟล์ PDF? สร้างจากระบบได้ที่ <a href="#report">รายงาน PDF</a> หรือ <a href="#pa-forms">แบบฟอร์ม PA</a> แล้วเลือก “บันทึกเป็น PDF” จากหน้าต่างพิมพ์ จากนั้นนำมาอัปโหลดที่นี่</p></div>' +
+      '<div class="tbl-wrap" style="margin-top:16px"><table class="tbl"><thead><tr><th>ปก</th><th>ชื่อเล่ม / ไฟล์</th><th>ประเภท</th><th>ปีงบ</th><th>หน้า</th><th>สิทธิ์</th><th class="r">จัดการ</th></tr></thead><tbody>' + (rows || emptyRow(7, 'ยังไม่มีเล่มเอกสาร กด “เพิ่มเล่ม” เพื่อเริ่ม')) + '</tbody></table></div>');
+  }
+  function bookFyOpts(cur) {
+    var ys = (D.years || []).map(function (y) { return y.fy; });
+    if (ys.indexOf(cur) < 0) ys.push(cur);
+    return ys.sort(function (a, b) { return b - a; }).map(function (y) { return '<option value="' + y + '"' + (y === cur ? ' selected' : '') + '>' + y + '</option>'; }).join('');
+  }
+  function bookFiles(b) {
+    return fileField('books.file', 'ไฟล์ PDF ของเล่ม', b.fileUrl, b.fileName) + fileField('books.cover', 'ภาพปก (ไม่บังคับ · ถ้าไม่ใส่ จะใช้หน้าแรกของ PDF ใน Drive)', b.coverUrl);
+  }
+  function bookForm(b, preT) {
+    var isNew = !b, T0 = preT && BTYPE[preT] ? preT : 'pa';
+    b = b || { id: '', fy: S.fy, type: T0, title: BTYPE[T0].t + ' ปีงบประมาณ ' + S.fy, desc: '', pages: '', date: today(), vis: st().defaultVis || 'public', featured: false, link: '', fileUrl: '', fileName: '', coverUrl: '' };
+    S.form = { kind: 'books', id: b.id, files: {}, clear: [], autoTitle: isNew };
+    openModal(isNew ? 'เพิ่มเล่มเอกสาร PDF' : 'แก้ไขเล่มเอกสาร',
+      '<div class="grid2"><div class="field"><label for="f-type">ประเภทเล่ม</label><select id="f-type" class="inp" data-bk-auto="1">' + opts(BTYPE, b.type) + '</select></div><div class="field"><label for="f-fy">ปีงบประมาณ</label><select id="f-fy" class="inp" data-bk-auto="1">' + bookFyOpts(+b.fy || S.fy) + '</select></div></div>' +
+      '<div class="field"><label for="f-title">ชื่อเล่ม</label><input id="f-title" class="inp" value="' + esc(b.title) + '"></div>' +
+      '<div class="grid2"><div class="field"><label for="f-date">วันที่จัดทำ/ปรับปรุง</label><input id="f-date" type="date" class="inp" value="' + esc(b.date) + '"></div><div class="field"><label for="f-pages">จำนวนหน้า (ไม่บังคับ)</label><input id="f-pages" type="number" min="0" class="inp" value="' + (b.pages || '') + '"></div></div>' +
+      '<div class="field"><label for="f-desc">คำอธิบาย (ไม่บังคับ)</label><textarea id="f-desc" class="inp" rows="2">' + esc(b.desc) + '</textarea></div>' +
+      '<div id="ff-box" class="grid2">' + bookFiles(b) + '</div>' +
+      '<div class="field"><label for="f-link">หรือวางลิงก์ไฟล์ (Google Drive / เว็บ Flipbook)</label><input id="f-link" class="inp" placeholder="https://drive.google.com/file/d/…/view" value="' + esc(b.link) + '"><span class="small muted">ใช้กับไฟล์ที่ใหญ่เกิน 25 MB หรือมีอยู่แล้วใน Drive · ตั้งการแชร์เป็น “ทุกคนที่มีลิงก์” ก่อน · ถ้าอัปโหลดไฟล์ด้วย ระบบจะเปิดไฟล์ที่อัปโหลดก่อน</span></div>' +
+      '<div class="grid2">' + visSel(b.vis) + '<div class="field"><label>&nbsp;</label>' + chk('f-feat', b.featured, 'แสดงบนหน้าแรก') + '</div></div><div id="f-err"></div>',
+      '<button class="btn" data-act="close-modal">ยกเลิก</button><button class="btn primary" data-act="c-save" id="f-btn">' + ic('check', 16) + ' บันทึก</button>', true);
+  }
+  /** เปลี่ยนประเภท/ปีงบ แล้วตั้งชื่อเล่มให้อัตโนมัติ (ถ้ายังไม่ได้พิมพ์ชื่อเอง) */
+  function bookAutoTitle() {
+    var F = S.form; if (!F || F.kind !== 'books' || !F.autoTitle) return;
+    var t = $('f-title'), ty = $('f-type'), fy = $('f-fy'); if (!t || !ty || !fy) return;
+    t.value = (BTYPE[ty.value] || BTYPE.other).t + ' ปีงบประมาณ ' + fy.value;
+  }
+  function saveBook(btn) {
+    var F = S.form, title = $('f-title').value.trim(), link = $('f-link').value.trim();
+    var it = F.id ? find(BOOKS(), 'id', F.id) || {} : {};
+    if (!title) return formErr('กรุณาใส่ชื่อเล่ม');
+    if (link && !/^https:\/\//.test(link)) return formErr('ลิงก์ต้องขึ้นต้นด้วย https://');
+    var hasFile = F.files.file || (it.fileUrl && F.clear.indexOf('file') < 0);
+    if (!hasFile && !link) return formErr('กรุณาเลือกไฟล์ PDF หรือวางลิงก์ไฟล์อย่างใดอย่างหนึ่ง');
+    saveContent('books', { id: F.id, fy: +$('f-fy').value, type: $('f-type').value, title: title, date: $('f-date').value, pages: +$('f-pages').value || 0, desc: $('f-desc').value.trim(), link: link, vis: $('f-vis').value, featured: $('f-feat').checked }, btn, 'บันทึกเล่มแล้ว');
+  }
+  document.addEventListener('change', function (e) { if (e.target && e.target.getAttribute && e.target.getAttribute('data-bk-auto')) bookAutoTitle(); });
+  document.addEventListener('input', function (e) { if (e.target && e.target.id === 'f-title' && S.form && S.form.kind === 'books') S.form.autoTitle = false; });
+
+  /* =====================================================================
      เส้นทางหน้าและการวาดหน้า
      ===================================================================== */
   var ADMIN_PAGES = { 'admin': aDash, 'admin-profile': aProfile, 'admin-years': aYears, 'admin-settings': aSettings, 'admin-logs': aLogs,
     'admin-pa': aPA, 'admin-agreement': aAgreement, 'admin-idplan': aIdplan, 'admin-works': aWorks, 'admin-gallery': aGallery, 'admin-videos': aVideos, 'admin-awards': aAwards, 'admin-systems': aSystems, 'admin-themes': aThemes, 'admin-committee': aCommittee, 'admin-salary': aSalary, 'admin-survey': aSurvey, 'admin-stats': aStats, 'admin-verify': aVerify, 'admin-calendar': aCalendar, 'admin-ops': aOps, 'admin-backup': aBackup, 'admin-security': aSecurity,
     // เฟส 8
-    'admin-requests': aRequests, 'admin-calc': aCalc, 'admin-checklist': aChecklist, 'admin-sync': aSync, 'admin-ai': aAi };
+    'admin-requests': aRequests, 'admin-books': aBooks, 'admin-calc': aCalc, 'admin-checklist': aChecklist, 'admin-sync': aSync, 'admin-ai': aAi };
   ADMIN_PAGES['admin-idplan'] = function () { var h = aIdplan(); return docsOf(S.fy) ? injectEnd(h, paTrendCard()) : h; };
   ADMIN_PAGES['admin-settings'] = function () { var h = aSettings(); return D.admin && !D.admin.mustChange ? injectEnd(h, upCfgCard()) : h; };
   ADMIN_PAGES['admin-ops'] = function () { var h = aOps(); return S.ops ? injectEnd(h, notifCard()) : h; };
-  var PUB_PAGES = { 'pa': pPA, 'agreement': pAgreement, 'idplan': pIdplan, 'profile': pProfile, 'works': pWorks, 'gallery': pGallery, 'videos': pVideos, 'awards': pAwards, 'systems': pSystems, 'login': pLogin, 'committee': pCommittee, 'pa-forms': pForms, 'survey': pSurvey, 'salary-print': salaryPrint, 'survey-poster': svPoster, 'survey-report': svReport, 'verify': function () { return pVerify(''); }, 'report': pReport, 'present': pPresent, 'calendar': pCalendar };
+  var PUB_PAGES = { 'pa': pPA, 'agreement': pAgreement, 'idplan': pIdplan, 'profile': pProfile, 'works': pWorks, 'gallery': pGallery, 'videos': pVideos, 'awards': pAwards, 'systems': pSystems, 'books': pBooks, 'login': pLogin, 'committee': pCommittee, 'pa-forms': pForms, 'survey': pSurvey, 'salary-print': salaryPrint, 'survey-poster': svPoster, 'survey-report': svReport, 'verify': function () { return pVerify(''); }, 'report': pReport, 'present': pPresent, 'calendar': pCalendar };
   function route() { var h = (location.hash || '').replace('#', ''); return h || 'home'; }
   function render() {
     var r = route(), html;
@@ -4585,6 +4732,7 @@
     else if (PUB_PAGES[r]) html = PUB_PAGES[r]();
     else if (r.indexOf('album-') === 0) html = pAlbum(r.slice(6));
     else if (r.indexOf('verify-') === 0) html = pVerify(r.slice(7));
+    else if (/^books-\d{4}$/.test(r)) { S.bkFy = +r.slice(6); html = pBooks(); }
     else html = pHome();
     $('app').innerHTML = html + (S.skinPreview ? skinBar() : '');
     var s = st();
@@ -4696,16 +4844,19 @@
       case 'open-award': openAward(el.getAttribute('data-id')); break;
       case 'sys-preview': sysPreview(el.getAttribute('data-id')); break;
       case 'quick-cat': if ($('f-cat')) { $('f-cat').value = k; S.pages.works = 1; renderWorksGrid(); } break;
+      case 'open-book': openBook(el.getAttribute('data-id')); break;
+      case 'bk-fy': S.bkFy = +k || 0; if (route().indexOf('books-') === 0) location.hash = 'books'; else render(); break;
+      case 'bk-type': S.bkType = k; render(); break;
       case 'aw-filter': S.awFilter = k; S.pages.awards = 1; render(); break;
       case 'sys-filter': S.sysFilter = k; S.pages.systems = 1; render(); break;
       case 'open-photo': var pl = photosOf(el.getAttribute('data-a')); if (pl.length) { S.lb = { list: pl, i: Math.min(+el.getAttribute('data-i') || 0, pl.length - 1) }; renderLightbox(); } break;
       case 'lb-prev': e.stopPropagation(); S.lb.i = (S.lb.i - 1 + S.lb.list.length) % S.lb.list.length; renderLightbox(); break;
       case 'lb-next': e.stopPropagation(); S.lb.i = (S.lb.i + 1) % S.lb.list.length; renderLightbox(); break;
       case 'lb-close': S.lb = null; renderLightbox(); break;
-      case 'c-new': ({ works: workForm, videos: videoForm, awards: awardForm, systems: sysForm, albums: albumForm })[k](); break;
-      case 'c-edit': var ce = find(D.content[k], 'id', el.getAttribute('data-id')); if (ce) ({ works: workForm, videos: videoForm, awards: awardForm, systems: sysForm, albums: albumForm })[k](clone(ce)); break;
-      case 'c-del': delContent(k, el.getAttribute('data-id'), { works: 'ผลงาน', videos: 'วิดีโอ', awards: 'รายการ', systems: 'ระบบ', albums: 'อัลบั้ม' }[k]); break;
-      case 'c-save': if (S.form) ({ works: saveWork, videos: saveVideo, awards: saveAward, systems: saveSystem, albums: saveAlbum })[S.form.kind](el); break;
+      case 'c-new': if (k === 'books') { bookForm(null, el.getAttribute('data-t')); break; } ({ works: workForm, videos: videoForm, awards: awardForm, systems: sysForm, albums: albumForm })[k](); break;
+      case 'c-edit': var ce = find(D.content[k], 'id', el.getAttribute('data-id')); if (ce) ({ works: workForm, videos: videoForm, awards: awardForm, systems: sysForm, albums: albumForm, books: bookForm })[k](clone(ce)); break;
+      case 'c-del': delContent(k, el.getAttribute('data-id'), { works: 'ผลงาน', videos: 'วิดีโอ', awards: 'รายการ', systems: 'ระบบ', albums: 'อัลบั้ม', books: 'เล่ม' }[k]); break;
+      case 'c-save': if (S.form) ({ works: saveWork, videos: saveVideo, awards: saveAward, systems: saveSystem, albums: saveAlbum, books: saveBook })[S.form.kind](el); break;
       case 'ff-clear': var fk = k.split('.'); if (S.form && S.form.clear.indexOf(fk[1]) < 0) S.form.clear.push(fk[1]); refreshFileBox(); break;
       case 'lk-add': S.form.links.push({ type: 'web', url: '', vis: 'public' }); renderLinkRows(); break;
       case 'lk-del': S.form.links.splice(i, 1); renderLinkRows(); break;
@@ -4867,6 +5018,7 @@
     else if (k === 'videos') box.innerHTML = fileField('videos.thumb', 'ภาพปกวิดีโอ (ไม่บังคับ · YouTube ใช้ภาพปกของคลิปให้อัตโนมัติ)', it.thumbUrl);
     else if (k === 'awards') box.innerHTML = fileField('awards.img', 'ภาพเกียรติบัตร', it.imgUrl) + fileField('awards.file', 'ไฟล์ PDF (ไม่บังคับ)', it.fileUrl, it.fileName);
     else if (k === 'systems') box.innerHTML = fileField('systems.img', 'ภาพหน้าจอระบบ', it.imgUrl);
+    else if (k === 'books') box.innerHTML = bookFiles(it);
   }
 
 
