@@ -1,7 +1,7 @@
-/* แฟ้มผลงานและการประเมินครู — app3-admin.js (ส่วนที่ 3/7) · build 9989e7e3 · ES5
+/* แฟ้มผลงานและการประเมินครู — app3-admin.js (ส่วนที่ 3/7) · build 21fc8cb9 · ES5
    ต้องโหลดตามลำดับ app1 → app7 และอัปโหลดทุกไฟล์พร้อมกันเสมอ */
 'use strict';
-if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '9989e7e3') (window.APP_PART_BAD = window.APP_PART_BAD || []).push('app3-admin.js'); else APP_PARTS.push('admin');
+if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '21fc8cb9') (window.APP_PART_BAD = window.APP_PART_BAD || []).push('app3-admin.js'); else APP_PARTS.push('admin');
 
   /* =====================================================================
      เฟส 2: หลังบ้าน — ผลงาน อัลบั้มภาพ วิดีโอ รางวัล ระบบที่จัดทำ สไลด์ภาพปก
@@ -543,32 +543,6 @@ if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '9989e7e3') (window.APP_PA
   }
 
   /* ---------- หน้าสาธารณะ: ID Plan ---------- */
-  function idpScores(d) {
-    return COMPS.map(function (gr, gi) {
-      return '<div style="display:flex;flex-direction:column;gap:8px"><b class="small">' + gr[0] + '</b>' + gr[1].map(function (n, i) {
-        var v = d.scores[gi][i];
-        return '<div class="sc-show"><span class="small">' + esc(n) + '</span><span class="row" style="gap:8px;flex-wrap:nowrap"><span style="flex:1;min-width:80px">' + prog(v / 5 * 100, v >= 4 ? 'good' : '') + '</span><b class="num">' + (v || '-') + '</b></span></div>';
-      }).join('') + '</div>';
-    }).join('');
-  }
-  function pIdplan() {
-    var dd = docsOf(S.fy); if (!dd) return docsWait('idplan', 'ID Plan');
-    if (dd.idp.hidden || dd.idp.locked) return hiddenDoc('idplan', dd.idp, 'ID Plan ');
-    var d = dd.idp, s = st(), hrs = fyHours(S.fy), hp = d.hoursTarget ? hrs / d.hoursTarget * 100 : 0;
-    var trains = C().awards.filter(function (a) { return shown(a) && (a.type === 'training' || a.hours) && inFy(a.date, S.fy); }).sort(byDate);
-    var goals = d.goals.map(function (g, i) {
-      var p = Math.round(g.done / g.of * 100);
-      return '<tr><td class="num">' + (i + 1) + '</td><td><b>' + txt(g.t, '-') + '</b><div class="small muted">' + esc(g.comp) + '</div></td><td>' + txt(g.how, '-') + '</td><td class="small" style="white-space:nowrap">' + txt(g.when, '-') + '</td><td>' + txt(g.target, '-') + '<div class="row small" style="gap:4px;margin-top:4px">' + indChips(g.ind) + '</div></td><td style="min-width:120px"><span class="small">' + g.done + '/' + g.of + ' ' + esc(g.unit) + ' · ' + p + '%</span>' + prog(p, p >= 100 ? 'good' : '') + '</td></tr>';
-    }).join('');
-    return pub('pa', docStrip('idplan') +
-      '<div class="card raised" style="margin-top:16px"><div class="pa-head"><div><span class="eyebrow">Individual Development Plan</span><h1 style="margin-top:4px">แผนพัฒนาตนเองรายบุคคล (ID Plan)</h1><p class="muted">' + esc(d.label) + ' · ' + esc(s.name) + ' ตำแหน่ง ' + esc(s.position) + '</p></div><div class="row">' + docPill(d.status) + '<button class="btn" data-act="print">' + ic('print', 16) + ' พิมพ์</button>' + (S.admin ? '<a class="btn primary" href="#admin-idplan">' + ic('edit', 16) + ' แก้ไข</a>' : '') + '</div></div></div>' +
-      '<section class="sec"><div class="grid4"><div class="kpi"><span class="l">ชั่วโมงพัฒนาตนเอง</span><span class="v">' + hrs + '<small class="muted" style="font-size:15px"> / ' + d.hoursTarget + ' ชม.</small></span>' + prog(hp, hp >= 100 ? 'good' : '') + '</div><div class="kpi"><span class="l">เป้าหมายการพัฒนา</span><span class="v">' + d.goals.filter(function (g) { return g.done >= g.of; }).length + ' / ' + d.goals.length + ' สำเร็จ</span></div><div class="kpi"><span class="l">การอบรมในปีงบนี้</span><span class="v">' + trains.length + ' รายการ</span></div><div class="kpi"><span class="l">สมรรถนะที่ประเมินตนเอง</span><span class="v">11 ด้าน</span></div></div></section>' +
-      '<section class="sec"><div class="stat-grid"><div class="card"><h3>1. ประเมินตนเองตามสมรรถนะ</h3><div class="sub small muted" style="margin-bottom:10px">ระดับ 1–5 · 5 = ปฏิบัติได้ดีเยี่ยม</div><div style="display:flex;flex-direction:column;gap:16px">' + idpScores(d) + '</div></div>' +
-      '<div style="display:flex;flex-direction:column;gap:14px"><div class="card"><h3>2. จุดเด่น</h3><p style="margin-top:6px;white-space:pre-line">' + txt(d.strengths, '-') + '</p></div><div class="card"><h3>3. จุดที่ต้องพัฒนา</h3><p style="margin-top:6px;white-space:pre-line">' + txt(d.improve, '-') + '</p></div><div class="card"><h3>6. การนำผลการพัฒนาไปใช้</h3><p style="margin-top:6px;white-space:pre-line">' + txt(d.use, '-') + '</p></div></div></div></section>' +
-      '<section class="sec"><div class="card"><h3 style="margin-bottom:8px">4–5. เป้าหมาย วิธีการ และระยะเวลาการพัฒนา</h3>' + (goals ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>เรื่องที่พัฒนา / สมรรถนะ</th><th>วิธีการพัฒนา</th><th>ช่วงเวลา</th><th>ผลที่คาดว่าจะได้รับ / ตัวชี้วัด PA</th><th>ความคืบหน้า</th></tr></thead><tbody>' + goals + '</tbody></table></div>' : '<p class="small muted">ยังไม่มีเป้าหมาย</p>') + '</div></section>' +
-      '<section class="sec"><div class="card"><h3 style="margin-bottom:8px">การอบรมและพัฒนาที่นับชั่วโมงในปีงบนี้</h3>' + (trains.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>วันที่</th><th>หลักสูตร</th><th>หน่วยงาน</th><th class="r">ชม.</th></tr></thead><tbody>' + trains.map(function (a) { return '<tr><td class="num" style="white-space:nowrap">' + fd(a.date) + '</td><td><button class="lnk" data-act="open-award" data-id="' + a.id + '">' + esc(a.title) + '</button></td><td class="muted">' + blank(a.org) + '</td><td class="r num">' + (a.hours || '-') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="small muted">ยังไม่มีการอบรมที่บันทึกในปีงบนี้ เพิ่มได้ที่เมนูรางวัล/อบรม</p>') + '</div></section>');
-  }
-
   /* ---------- หลังบ้าน: แฟ้ม PA ---------- */
   function aPA() {
     var d = docsOf(S.fy); if (!d) return docsWait('admin-pa', 'แฟ้ม PA');
@@ -700,34 +674,6 @@ if (typeof APP_BUILD === 'undefined' || APP_BUILD !== '9989e7e3') (window.APP_PA
 
   /* ---------- หลังบ้าน: ID Plan ---------- */
   function idpDraft() { if (!S.idpDraft || S.idpDraft.fy !== S.fy) S.idpDraft = { fy: S.fy, data: clone(docsOf(S.fy).idp), dirty: false }; return S.idpDraft; }
-  function aIdplan() {
-    var dd = docsOf(S.fy); if (!dd) return docsWait('admin-idplan', 'ID Plan');
-    var dr = idpDraft(), d = dr.data, hrs = fyHours(S.fy);
-    var scores = COMPS.map(function (gr, gi) {
-      return '<div><b class="small">' + gr[0] + '</b>' + gr[1].map(function (n, i) {
-        return '<div class="sc-row"><span>' + esc(n) + '</span><div class="seg sm" role="group" aria-label="' + esc(n) + '">' + [1, 2, 3, 4, 5].map(function (v) { return '<button type="button" data-act="idp-score" data-k="' + gi + '.' + i + '" data-v="' + v + '" class="' + (d.scores[gi][i] === v ? 'on' : '') + '" aria-pressed="' + (d.scores[gi][i] === v) + '">' + v + '</button>'; }).join('') + '</div></div>';
-      }).join('') + '</div>';
-    }).join('');
-    var compOpts = []; COMPS.forEach(function (g) { g[1].forEach(function (n) { compOpts.push(n); }); });
-    var goals = d.goals.map(function (g, i) {
-      return '<div class="card idp-edit"><div class="row" style="justify-content:space-between"><span class="eyebrow">เป้าหมายที่ ' + (i + 1) + '</span><button class="btn icon sm danger" data-act="idp-del" data-i="' + i + '" aria-label="ลบเป้าหมายที่ ' + (i + 1) + '">' + ic('trash', 15) + '</button></div>' +
-        '<div class="field"><label>เรื่องที่จะพัฒนา</label><input class="inp" data-idp="goals.' + i + '.t" value="' + esc(g.t) + '"></div>' +
-        '<div class="grid2"><div class="field"><label>สมรรถนะที่พัฒนา</label><select class="inp" data-idp="goals.' + i + '.comp">' + compOpts.map(function (o) { return '<option' + (o === g.comp ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select></div><div class="field"><label>ช่วงเวลา</label><input class="inp" data-idp="goals.' + i + '.when" value="' + esc(g.when) + '" placeholder="พ.ย. 69 – ก.พ. 70"></div></div>' +
-        '<div class="field"><label>วิธีการพัฒนา</label><input class="inp" data-idp="goals.' + i + '.how" value="' + esc(g.how) + '"></div>' +
-        '<div class="field"><label>ผลที่คาดว่าจะได้รับ</label><input class="inp" data-idp="goals.' + i + '.target" value="' + esc(g.target) + '"></div>' +
-        '<div class="grid3"><div class="field"><label>ทำแล้ว</label><input class="inp num" type="number" min="0" data-idp="goals.' + i + '.done" value="' + g.done + '"></div><div class="field"><label>เป้าหมาย</label><input class="inp num" type="number" min="1" data-idp="goals.' + i + '.of" value="' + g.of + '"></div><div class="field"><label>หน่วย</label><input class="inp" data-idp="goals.' + i + '.unit" value="' + esc(g.unit) + '"></div></div>' +
-        '<div class="field"><label>ผูกตัวชี้วัด PA</label><div class="row" style="gap:4px">' + IND_BASE.map(function (x) { var on = g.ind.indexOf(x.code) > -1; return '<button type="button" class="chip' + (on ? ' ind' : '') + '" style="cursor:pointer;border:1px solid var(--line)" data-act="idp-ind" data-i="' + i + '" data-k="' + x.code + '" aria-pressed="' + on + '" title="' + esc(x.name) + '">' + x.code + '</button>'; }).join('') + '</div></div></div>';
-    }).join('');
-    return adminShell('admin-idplan', 'ID Plan ปีงบประมาณ ' + S.fy, 'แผนพัฒนาตนเองรายบุคคล ผูกกับปีงบเดียวกับข้อตกลงและแฟ้ม PA',
-      '<button class="btn" data-act="docs-copy" data-k="idp">' + ic('copy', 16) + ' คัดลอกจากปี ' + (S.fy - 1) + '</button><a class="btn" href="#idplan">' + ic('eye', 16) + ' ดูหน้าเอกสาร</a><button class="btn primary" data-act="idp-save"' + (dr.dirty ? '' : ' disabled') + '>' + ic('check', 16) + ' บันทึก</button>',
-      docStrip('idplan') +
-      '<div class="grid2" style="align-items:start;margin-top:14px"><div style="display:flex;flex-direction:column;gap:14px"><div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="row" style="justify-content:space-between"><h3>ข้อมูลแผน</h3>' + docPill(d.status) + '</div>' +
-        '<div class="grid2"><div class="field"><label for="idp-label">ชื่อช่วงเวลาที่แสดง</label><input id="idp-label" class="inp" data-idp="label" value="' + esc(d.label) + '"><span class="hint">เช่น ปีการศึกษา 2569 · ระบบยังจัดเก็บตามปีงบ ' + S.fy + '</span></div><div class="field"><label for="idp-st">สถานะ</label>' + sel('idp-st', [['draft', 'ร่าง'], ['sent', 'เสนอผู้บริหารแล้ว'], ['approved', 'ผู้บริหารเห็นชอบ']], d.status) + '</div></div>' +
-        '<div class="field"><label for="idp-hrs">เป้าหมายชั่วโมงพัฒนาตนเอง</label><input id="idp-hrs" class="inp num" type="number" min="0" data-idp="hoursTarget" value="' + d.hoursTarget + '"><span class="hint">ตอนนี้นับได้ ' + hrs + ' ชม. จากรางวัล/อบรมและผลงานประเภทอบรมในปีงบนี้</span></div>' +
-        '<div class="field"><label>จุดเด่น</label><textarea class="inp" data-idp="strengths">' + esc(d.strengths) + '</textarea></div><div class="field"><label>จุดที่ต้องพัฒนา</label><textarea class="inp" data-idp="improve">' + esc(d.improve) + '</textarea></div><div class="field"><label>การนำผลการพัฒนาไปใช้</label><textarea class="inp" data-idp="use">' + esc(d.use) + '</textarea></div></div>' +
-        '<div class="card" style="display:flex;flex-direction:column;gap:10px"><h3>ประเมินตนเองตามสมรรถนะ (1–5)</h3>' + scores + '</div></div>' +
-      '<div style="display:flex;flex-direction:column;gap:14px">' + (goals || '<div class="card empty">ยังไม่มีเป้าหมายการพัฒนา</div>') + '<button class="btn" data-act="idp-add">' + ic('plus', 16) + ' เพิ่มเป้าหมาย</button></div></div>' + docSaveBar(dr.dirty, 'idp'));
-  }
   function saveIdp(status) {
     var dr = idpDraft(), body = { fy: S.fy, kind: 'idp' };
     if (dr.dirty) body.data = dr.data;
